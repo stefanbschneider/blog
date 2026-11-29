@@ -35,7 +35,7 @@ When working on a new prediction task with tabular data, the workflow typically 
 For each new dataset, we repeat this process and train a new model from scratch.
 This works well but takes time, compute, and experience.
 
-<!-- TODO: optional figure comparing the usual workflow with TFMs -->
+![The usual workflow for tabular data compared to a tabular foundation model.](images/workflow.svg)
 
 
 # What Are Tabular Foundation Models?
