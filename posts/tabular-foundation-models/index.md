@@ -37,18 +37,26 @@ For each new dataset, we repeat this process and train a new model from scratch.
 This works well but takes time, compute, and experience.
 
 
-# What Are Tabular Foundation Models?
+# How Tabular Foundation Models Work
 
-TFMs are neural networks (transformers) that are pre-trained once across many datasets and then used for new datasets without any further training as follows:
+TFMs are neural networks (transformers) that are pre-trained once across many datasets and then used for new datasets without any further training.
+So instead of training a new model for each dataset, we use the same pre-trained model for all datasets.
 
-* **Pre-training on synthetic data:** TabPFN is trained on millions of artificially generated datasets. These datasets are sampled from a prior over possible data-generating processes, e.g., based on random causal graphs. Hence, the name prior-data fitted network (PFN). Notably, TabPFN does not see any real-world data during pre-training. Since large and diverse collections of real tabular datasets are hard to come by, TFMs are pre-trained on synthetic data, which can be generated in unlimited amounts.
+![The usual workflow for tabular data compared to a tabular foundation model.](images/workflow.svg)
+
+Most TFMs share the following ideas:
+
+* **Pre-training on synthetic data:** TFMs are pre-trained on millions of artificially generated datasets. These datasets are sampled from a prior over possible data-generating processes, e.g., based on random causal graphs. Hence, the name of TabPFN: prior-data fitted network (PFN). Since large and diverse collections of real tabular datasets are hard to come by, synthetic data is a practical alternative that can be generated in unlimited amounts. Notably, most TFMs do not see any real-world data during pre-training.
 * **In-context learning (ICL):** To make predictions, we pass the training data together with the test samples to the model in a single forward pass. The model then predicts the test samples based on the patterns in the training data. This is similar to how a large language model (LLM) answers based on examples given in the prompt.
-* **No training or tuning:** Calling `fit()` on TabPFN does not train the model. It mainly stores the training data for later predictions. There is no gradient descent and no hyperparameter tuning on the dataset.
+* **No training or tuning:** Calling `fit()` on a TFM does not train the model. It mainly stores the training data for later predictions. There is no gradient descent and no hyperparameter tuning on the dataset.
 
-For TabPFN (version 3.5 at the time of writing), this works roughly as follows, however my understanding is that this is roughly similar for most TFMs:
+## Example: TabPFN
+
+Let's look at TabPFN (version 3.5 at the time of writing) as an example.
+As far as I understand, most other TFMs work similarly.
+
 ![(a) TabPFN is pre-trained on synthetic datasets and then applied to unseen real-world datasets. Figure from the [TabPFN GitHub repository](https://github.com/PriorLabs/TabPFN) (Apache 2.0 license).](images/tabpfn-overview.svg)
 
-The figure above shows both steps.
 During pre-training (left), TabPFN gets a synthetic dataset where the labels of the test samples are hidden.
 It predicts these labels in a single forward pass and the loss compares its predictions with the true labels.
 This is repeated across millions of synthetic datasets.
@@ -66,49 +74,41 @@ Inside the model, the input table goes through three main steps:
 
 This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.
 
+## Other TFMs
 
-TabPFN is not the only TFM anymore.
+TabPFN started the field, but it is not the only TFM anymore.
 Especially in recent months, several large companies released their own TFMs:
 
-* [TabPFN](https://github.com/PriorLabs/TabPFN) by Prior Labs, which started the field and has been updated regularly since (v2, 2.5, 3, 3.5).
-* [TabICL](https://github.com/soda-inria/tabicl) by Inria, which focuses on scaling to larger datasets more efficiently.
-* [TabFM](https://huggingface.co/google/tabfm-1.0.0-pytorch) by Google Research, released in June 2026 and also integrated into BigQuery.
-* [Kumo Tabular](https://huggingface.co/nvidia/Kumo-Tabular) by NVIDIA, released in September 2026 in three sizes and under a license allowing commercial use.
+* [TabPFN](https://github.com/PriorLabs/TabPFN) by Prior Labs, which has been updated regularly since its first version (v2, 2.5, 3, 3.5).
+* [TabICL](https://github.com/soda-inria/tabicl) by Inria, which focuses on scaling to larger datasets efficiently.
+* [TabFM](https://huggingface.co/google/tabfm-1.0.0-pytorch) by Google Research, released in June 2026 and integrated into BigQuery.
+* [Kumo Tabular](https://huggingface.co/nvidia/Kumo-Tabular) by NVIDIA, released in September 2026 in three sizes.
 
 <!-- TODO: optionally add Mitra (Amazon), LimiX, TabDPT -->
 
-Interestingly, all of them follow the same recipe as TabPFN: in-context learning with transformers pre-trained purely on synthetic data.
-They mostly differ in architecture, how the synthetic data is generated, and how they scale to larger datasets.
+Interestingly, all of them follow the same basic recipe: in-context learning with transformers pre-trained on synthetic data.
+Their architectures are also quite similar. TabICL, TabFM, and recent TabPFN versions all first compress each row into a single token and then apply attention across rows, which is much cheaper than attending over every single cell.
+The models mostly differ in the details of the architecture, how the synthetic data is generated, how far they scale, and their licenses.
 
 
-# TFM Benefits, Downsides, and Active Research
+# Benefits, Limitations, and Active Research
 
-![The usual workflow for tabular data compared to a tabular foundation model.](images/workflow.svg)
+## Benefits
 
-So instead of training a new model for each dataset, we use the same pre-trained model for all datasets.
-This has two main benefits:
+Compared to the usual workflow, TFMs have two main benefits:
 
 1. **Speed on new datasets:** There is no feature engineering, no training, and no hyperparameter tuning. We get strong predictions on a new dataset within seconds or minutes, instead of hours of tuning.
 1. **Accuracy:** TFMs often generalize better than gradient boosting, especially on small to medium-sized datasets. On the [TabArena leaderboard](https://tabarena.ai/), TFMs without any tuning are on par with or better than gradient boosting models tuned for hours.
 
-The downsides are cost and scale.
-Predictions are slower and need more memory than with gradient boosting since the model processes the entire training data for each prediction.
-Ideally, TabPFN runs on a GPU.
-There are also limits on how large the training data can be.
-TabPFN-3.5 supports up to 1 million rows and 20,000 features, with up to 6,000 features recommended.
-Row and feature limits trade off, so both maximums cannot necessarily be used at the same time.
-For comparison, the TabPFN paper in Nature from early 2025 focused on datasets with up to 10,000 samples.
+## Limitations and Active Research
 
-Note that the model weights of newer TabPFN versions (2.5 and later) are released under non-commercial licenses.
-They can be used for research and evaluation but not in production.
+TFMs are still a young field with some limitations, most of which are areas of active research:
 
-TFMs are still a young field.
-Current limitations and areas of active research include:
-
-* **Scale and speed:** Very large datasets with millions of rows still do not fit into the model's context. Also, predictions are expensive. One approach is to distill a TFM into a small neural network or tree ensemble for fast predictions in production.
+* **Compute cost:** Predictions are slower and need more memory than with gradient boosting since the model processes the entire training data for each prediction. Ideally, TFMs run on a GPU. One approach to speed up predictions in production is to distill a TFM into a small neural network or tree ensemble.
+* **Dataset size:** There are limits on how large the training data can be. TabPFN-3.5 supports up to 1 million rows and 20,000 features, with up to 6,000 features recommended. Row and feature limits trade off, so both maximums cannot necessarily be used at the same time. Still, this is a big step up from the TabPFN paper in Nature from early 2025, which focused on datasets with up to 10,000 samples.
 * **Beyond IID data:** Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other dependencies. I cover this in more detail in my next post.
-* **Multiple tables and text:** In practice, data is often spread across multiple related tables or contains free text. Relational foundation models (e.g., KumoRFM) and text support in TabPFN-3.5 address this.
-* **Licensing:** Several of the strongest TFMs come with non-commercial licenses, which limits their use in practice.
+* **Multiple tables and text:** In practice, data is often spread across multiple related tables or contains free text. Relational foundation models (e.g., KumoRFM) and the text support in TabPFN-3.5 address this.
+* **Licensing:** Several of the strongest TFMs come with non-commercial licenses. For example, the model weights of TabPFN 2.5 and later can be used for research and evaluation but not in production. Others, like Kumo Tabular, allow commercial use.
 
 
 # Getting Started with TabPFN
