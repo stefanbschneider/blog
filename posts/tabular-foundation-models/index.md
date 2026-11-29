@@ -38,6 +38,8 @@ This works well but takes time, compute, and experience.
 
 # What Are Tabular Foundation Models?
 
+TODO: split into multiple subsections?
+
 TFMs are neural networks (transformers) that are pre-trained once across many datasets and then used for new datasets without any further training.
 For TabPFN (version 3.5 at the time of writing), this works roughly as follows:
 
@@ -47,6 +49,8 @@ For TabPFN (version 3.5 at the time of writing), this works roughly as follows:
 
 
 TODO: Add fig 1 from nature paper with reference + short explanation. Clarify benefits: Much faster to predict on new datasets. Also usually much stronger generalization/accuracy. Downsides: More costly, scale (atm). Add some notes on the rapidly growing family of TFMs in recent months/years. Then briefly mention current limitations and areas of active research.
+
+![The usual workflow for tabular data compared to a tabular foundation model.](images/workflow.svg)
 
 
 So instead of training a new model for each dataset, we use the same pre-trained model for all datasets.
