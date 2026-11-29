@@ -49,15 +49,24 @@ For TabPFN (version 3.5 at the time of writing), this works roughly as follows:
 * **In-context learning (ICL):** To make predictions, we pass the training data together with the test samples to the model in a single forward pass. The model then predicts the test samples based on the patterns in the training data. This is similar to how a large language model (LLM) answers based on examples given in the prompt.
 * **No training or tuning:** Calling `fit()` on TabPFN does not train the model. It mainly stores the training data for later predictions. There is no gradient descent and no hyperparameter tuning on the dataset.
 
-<!-- TODO: add images/nature-fig1.png (Fig. 1 from the Nature paper) and double-check that the paper is CC BY 4.0 -->
+![(a) TabPFN is pre-trained on synthetic datasets and then applied to unseen real-world datasets. Figure from the [TabPFN GitHub repository](https://github.com/PriorLabs/TabPFN) (Apache 2.0 license).](images/tabpfn-overview.svg)
 
-![Overview of TabPFN. Figure 1 from [Hollmann et al., Nature 2025](https://www.nature.com/articles/s41586-024-08328-6), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).](images/nature-fig1.png)
+The figure above shows both steps.
+During pre-training (left), TabPFN gets a synthetic dataset where the labels of the test samples are hidden.
+It predicts these labels in a single forward pass and the loss compares its predictions with the true labels.
+This is repeated across millions of synthetic datasets.
+After pre-training (right), the model is applied to a real-world dataset in exactly the same way:
+The training samples with their labels are the context and the test samples are the ones to predict.
+Note that TabPFN predicts a full distribution rather than just a single value, which also gives us uncertainty estimates.
 
-The figure from the TabPFN paper in Nature shows both steps.
-During pre-training, TabPFN repeatedly gets a synthetic dataset, where the labels of some samples are hidden, and learns to predict these hidden labels from the remaining samples.
-After pre-training, the model can be applied to a real-world dataset in the same way: The training samples with labels are the context and the test samples are the ones to predict.
-Inside the model, each cell of the table gets its own representation.
-The attention layers then alternate between attending across the features of a sample (row) and across the samples of a feature (column).
+![(b) TabPFN-3.5 architecture. Figure from the [TabPFN GitHub repository](https://github.com/PriorLabs/TabPFN) (Apache 2.0 license).](images/tabpfn-architecture.svg)
+
+Inside the model, the input table goes through three main steps:
+
+1. **Distribution embedder:** Each column (feature) is embedded based on the distribution of its values. To keep this efficient, a small set of learned "inducing points" summarizes the training values of each column. Test values only read from these summaries and do not influence them.
+1. **Row-wise attention:** All features within a row attend to each other. The result is one token per row (sample).
+1. **Cross-row attention:** The training rows attend to each other and the test rows attend to the training rows. Test rows do not attend to each other, so the prediction for one test sample does not depend on the other test samples.
+
 This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.
 
 ## Benefits and Downsides
