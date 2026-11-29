@@ -50,7 +50,7 @@ Most TFMs share the following ideas:
 * **In-context learning (ICL):** To make predictions, we pass the training data together with the test samples to the model in a single forward pass. The model then predicts the test samples based on the patterns in the training data. This is similar to how a large language model (LLM) answers based on examples given in the prompt.
 * **No training or tuning:** Calling `fit()` on a TFM does not train the model. It mainly stores the training data for later predictions. There is no gradient descent and no hyperparameter tuning on the dataset.
 
-## Example: TabPFN
+## Example: TabPFN (by Prior Labs)
 
 Let's look at TabPFN (version 3.5 at the time of writing) as an example.
 As far as I understand, most other TFMs work similarly.
@@ -58,7 +58,7 @@ As far as I understand, most other TFMs work similarly.
 ![(a) TabPFN is pre-trained on synthetic datasets and then applied to unseen real-world datasets. Figure from the [TabPFN GitHub repository](https://github.com/PriorLabs/TabPFN) (Apache 2.0 license).](images/tabpfn-overview.svg)
 
 During pre-training (left), TabPFN gets a synthetic dataset where the labels of the test samples are hidden.
-It predicts these labels in a single forward pass and the loss compares its predictions with the true labels.
+It predicts these labels in a single forward pass based on the entire table and the loss compares its predictions with the true labels.
 This is repeated across millions of synthetic datasets.
 After pre-training (right), the model is applied to a real-world dataset in exactly the same way:
 The training samples with their labels are the context and the test samples are the ones to predict.
@@ -74,7 +74,9 @@ Inside the model, the input table goes through three main steps:
 
 This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.
 
-## Other TFMs
+## Other Tabular Foundation Models
+
+TODO: Extend this session into a brief history of TFMs / TabPFN from initial v1 to current SOTA. What were the main architectural changes and resulting improvements?
 
 TabPFN started the field, but it is not the only TFM anymore.
 Especially in recent months, several large companies released their own TFMs:
@@ -84,7 +86,7 @@ Especially in recent months, several large companies released their own TFMs:
 * [TabFM](https://huggingface.co/google/tabfm-1.0.0-pytorch) by Google Research, released in June 2026 and integrated into BigQuery.
 * [Kumo Tabular](https://huggingface.co/nvidia/Kumo-Tabular) by NVIDIA, released in September 2026 in three sizes.
 
-<!-- TODO: optionally add Mitra (Amazon), LimiX, TabDPT -->
+<!-- TODO:  add Mitra (Amazon) -->
 
 Interestingly, all of them follow the same basic recipe: in-context learning with transformers pre-trained on synthetic data.
 Their architectures are also quite similar. TabICL, TabFM, and recent TabPFN versions all first compress each row into a single token and then apply attention across rows, which is much cheaper than attending over every single cell.
@@ -105,8 +107,8 @@ Compared to the usual workflow, TFMs have two main benefits:
 TFMs are still a young field with some limitations, most of which are areas of active research:
 
 * **Compute cost:** Predictions are slower and need more memory than with gradient boosting since the model processes the entire training data for each prediction. Ideally, TFMs run on a GPU. One approach to speed up predictions in production is to distill a TFM into a small neural network or tree ensemble.
-* **Dataset size:** There are limits on how large the training data can be. TabPFN-3.5 supports up to 1 million rows and 20,000 features, with up to 6,000 features recommended. Row and feature limits trade off, so both maximums cannot necessarily be used at the same time. Still, this is a big step up from the TabPFN paper in Nature from early 2025, which focused on datasets with up to 10,000 samples.
-* **Beyond IID data:** Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other dependencies. I cover this in more detail in my next post.
+* **Dataset size:** There are limits on how large the training data can be. TabPFN-3.5 supports up to 1 million rows and 20,000 features, with up to 6,000 features recommended. Row and feature limits trade off, so both maximums cannot necessarily be used at the same time. Still, this is a big step up from the TabPFN paper in Nature from early 2025, which focused on datasets with up to 10,000 samples, and recently announced TabPFN-4 is supposed to scale to 10 million rows.
+* **Non-IID data:** Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other non-IID dependencies. I cover this in more detail in my next post.
 * **Multiple tables and text:** In practice, data is often spread across multiple related tables or contains free text. Relational foundation models (e.g., KumoRFM) and the text support in TabPFN-3.5 address this.
 * **Licensing:** Several of the strongest TFMs come with non-commercial licenses. For example, the model weights of TabPFN 2.5 and later can be used for research and evaluation but not in production. Others, like Kumo Tabular, allow commercial use.
 
