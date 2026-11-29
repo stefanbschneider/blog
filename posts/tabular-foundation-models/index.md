@@ -6,6 +6,7 @@ date: '2026-11-27'
 title: "Understanding Tabular Foundation Models"
 description: My notes for understanding tabular foundation models and comparing them hands-on against typical gradient boosting.
 categories: [tabpfn, python, tabular data, foundation models, machine learning, xgboost]
+image: images/tabpfn.png
 ---
 
 In enterprise, research, health care, finance, etc., most machine learning happens on tabular data, i.e., tables with rows (samples) and columns (features).
@@ -48,7 +49,7 @@ For TabPFN (version 3.5 at the time of writing), this works roughly as follows:
 * **No training or tuning:** Calling `fit()` on TabPFN does not train the model. It mainly stores the training data for later predictions. There is no gradient descent and no hyperparameter tuning on the dataset.
 
 
-TODO: Add fig 1 from nature paper with reference + short explanation. Clarify benefits: Much faster to predict on new datasets. Also usually much stronger generalization/accuracy. Downsides: More costly, scale (atm). Add some notes on the rapidly growing family of TFMs in recent months/years. Then briefly mention current limitations and areas of active research.
+TODO: Add fig 1 from nature paper with reference + short explanation. Clarify benefits: Much faster to predict on new datasets. Also usually much stronger generalization/accuracy. Downsides: More costly, scale (atm). Add some notes on the rapidly growing family of TFMs in recent months/years (eg, TabFM by google, KumoTabular by Nvidia etc). Then briefly mention current limitations and areas of active research.
 
 ![The usual workflow for tabular data compared to a tabular foundation model.](images/workflow.svg)
 
