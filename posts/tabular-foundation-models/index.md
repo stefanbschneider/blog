@@ -74,23 +74,22 @@ Inside the model, the input table goes through three main steps:
 
 This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.
 
-## Other Tabular Foundation Models
+## A Brief History of TFMs
 
-TODO: Extend this session into a brief history of TFMs / TabPFN from initial v1 to current SOTA. What were the main architectural changes and resulting improvements?
+TFMs evolved quickly over the last few years, from a promising proof of concept for tiny datasets to the state of the art on large benchmarks.
+Here are the main milestones:
 
-TabPFN started the field, but it is not the only TFM anymore.
-Especially in recent months, several large companies released their own TFMs:
+* **TabPFN v1 (2022/2023):** The original [TabPFN paper](https://arxiv.org/abs/2207.01848) (ICLR 2023) introduced the idea of pre-training a transformer on synthetic data for tabular in-context learning. It was limited to small classification tasks with up to 1,000 training samples, 100 purely numerical features without missing values, and 10 classes. Architecturally, each row (sample) was a single token and the model applied attention across rows.
+* **TabPFN v2 (January 2025):** The [TabPFN paper in Nature](https://www.nature.com/articles/s41586-024-08328-6) switched to one representation per cell with two-way attention: Each cell attends to the other features in its row and then to the same feature across all rows. TabPFN v2 also added regression, categorical features, and missing values, and outperformed tuned gradient boosting on datasets with up to 10,000 samples.
+* **TabICL and Mitra (2025):** Other groups started building their own TFMs. [TabICL](https://github.com/soda-inria/tabicl) by Inria found two-way attention over all cells too expensive for large datasets. Instead, it first compresses each row into a single token and then applies in-context learning across these row tokens. [Mitra](https://arxiv.org/abs/2510.21204) by Amazon kept the two-way attention of TabPFN v2 but focused on the synthetic data, pre-training on a carefully selected mixture of different priors.
+* **TabPFN-2.5 (November 2025):** Scaled TabPFN to datasets with up to 50,000 rows and 2,000 features.
+* **TabPFN-3 (May 2026):** Adopted a multi-stage architecture that compresses rows before in-context learning, similar to TabICL. Together with other inference optimizations, this made it up to 20x faster than TabPFN-2.5 and scaled it to datasets with up to 1 million rows. TabPFN-3.5 followed in September 2026 with better performance on non-IID data and native support for text and date features.
+* **Big tech enters (2026):** Google released [TabFM](https://huggingface.co/google/tabfm-1.0.0-pytorch) in June 2026, which also builds on the TabICL-style row compression and is integrated into BigQuery. NVIDIA followed with [Kumo Tabular](https://huggingface.co/nvidia/Kumo-Tabular) in September 2026, released in three sizes under a license allowing commercial use.
 
-* [TabPFN](https://github.com/PriorLabs/TabPFN) by Prior Labs, which has been updated regularly since its first version (v2, 2.5, 3, 3.5).
-* [TabICL](https://github.com/soda-inria/tabicl) by Inria, which focuses on scaling to larger datasets efficiently.
-* [TabFM](https://huggingface.co/google/tabfm-1.0.0-pytorch) by Google Research, released in June 2026 and integrated into BigQuery.
-* [Kumo Tabular](https://huggingface.co/nvidia/Kumo-Tabular) by NVIDIA, released in September 2026 in three sizes.
-
-<!-- TODO:  add Mitra (Amazon) -->
-
-Interestingly, all of them follow the same basic recipe: in-context learning with transformers pre-trained on synthetic data.
-Their architectures are also quite similar. TabICL, TabFM, and recent TabPFN versions all first compress each row into a single token and then apply attention across rows, which is much cheaper than attending over every single cell.
-The models mostly differ in the details of the architecture, how the synthetic data is generated, how far they scale, and their licenses.
+Interestingly, all of these models follow the same basic recipe: in-context learning with transformers pre-trained on synthetic data.
+The main architectural trend went from one token per row (TabPFN v1), to one representation per cell (TabPFN v2), to compressing each row before attending across rows (TabICL, TabPFN-3, TabFM).
+The latter is much cheaper and is what made it possible to scale TFMs to much larger datasets.
+Today, the models mostly differ in the details of the architecture, how the synthetic data is generated, how far they scale, and their licenses.
 
 
 # Benefits, Limitations, and Active Research
