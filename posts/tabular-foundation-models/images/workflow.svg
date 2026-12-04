@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <style>
+      .data { fill: #f1f3f5; stroke: #868e96; stroke-width: 1.5; }
+      .step { fill: #dbe7f6; stroke: #2c6db3; stroke-width: 1.5; }
+      .tfm  { fill: #e3f4e8; stroke: #2f8f4e; stroke-width: 1.5; }
+      .pre  { fill: #ffffff; stroke: #2f8f4e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .arr  { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .title { font-size: 15px; font-weight: bold; fill: #212529; }
+      .note { font-size: 12px; fill: #555; font-style: italic; }
+      text { fill: #212529; }
+    </style>
+  </defs>
+
+  <!-- Usual workflow -->
+  <text class="title" x="16" y="30">Usual workflow: repeated for each new dataset</text>
+
+  <rect class="data" x="16"  y="50" width="105" height="50" rx="6"/>
+  <text x="68.5" y="80" text-anchor="middle">Dataset</text>
+
+  <rect class="step" x="143" y="50" width="105" height="50" rx="6"/>
+  <text x="195.5" y="80" text-anchor="middle">Preprocess</text>
+
+  <rect class="step" x="270" y="50" width="105" height="50" rx="6"/>
+  <text x="322.5" y="71" text-anchor="middle">Engineer</text>
+  <text x="322.5" y="87" text-anchor="middle">features</text>
+
+  <rect class="step" x="397" y="50" width="105" height="50" rx="6"/>
+  <text x="449.5" y="80" text-anchor="middle">Train model</text>
+
+  <rect class="step" x="524" y="50" width="105" height="50" rx="6"/>
+  <text x="576.5" y="71" text-anchor="middle">Tune hyper-</text>
+  <text x="576.5" y="87" text-anchor="middle">parameters</text>
+
+  <rect class="step" x="651" y="50" width="105" height="50" rx="6"/>
+  <text x="703.5" y="80" text-anchor="middle">Ensemble</text>
+
+  <rect class="data" x="778" y="50" width="105" height="50" rx="6"/>
+  <text x="830.5" y="80" text-anchor="middle">Predictions</text>
+
+  <line class="arr" x1="121" y1="75" x2="141" y2="75"/>
+  <line class="arr" x1="248" y1="75" x2="268" y2="75"/>
+  <line class="arr" x1="375" y1="75" x2="395" y2="75"/>
+  <line class="arr" x1="502" y1="75" x2="522" y2="75"/>
+  <line class="arr" x1="629" y1="75" x2="649" y2="75"/>
+  <line class="arr" x1="756" y1="75" x2="776" y2="75"/>
+
+  <!-- tuning loop -->
+  <path class="arr" d="M 576.5 100 C 576.5 140, 449.5 140, 449.5 103" stroke-dasharray="4 3"/>
+  <text class="note" x="513" y="146" text-anchor="middle">cross-validation loop</text>
+
+  <!-- TFM workflow -->
+  <text class="title" x="16" y="190">Tabular foundation model</text>
+
+  <rect class="pre" x="330" y="205" width="360" height="42" rx="6"/>
+  <text x="510" y="231" text-anchor="middle">Pre-trained once on millions of synthetic datasets</text>
+  <line class="arr" x1="510" y1="247" x2="510" y2="276"/>
+
+  <rect class="data" x="16"  y="280" width="105" height="50" rx="6"/>
+  <text x="68.5" y="310" text-anchor="middle">Dataset</text>
+
+  <rect class="tfm" x="143" y="280" width="613" height="50" rx="6"/>
+  <text x="449.5" y="301" text-anchor="middle">Single forward pass over training data (context) and test samples</text>
+  <text class="note" x="449.5" y="319" text-anchor="middle">no training, no tuning</text>
+
+  <rect class="data" x="778" y="280" width="105" height="50" rx="6"/>
+  <text x="830.5" y="310" text-anchor="middle">Predictions</text>
+
+  <line class="arr" x1="121" y1="305" x2="141" y2="305"/>
+  <line class="arr" x1="756" y1="305" x2="776" y2="305"/>
+</svg>
