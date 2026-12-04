@@ -11,7 +11,7 @@ image: images/equal_budget_summary.png
 
 In my [previous post](../tabular-foundation-models/), I explained what tabular foundation models (TFMs) are and compared TabPFN against gradient boosting on a single dataset.
 One dataset is just an anecdote, though.
-In this post, I look at how to compare tabular models systematically with the TabArena and BeyondArena benchmarks.
+In this post, I look at how the TabArena and BeyondArena benchmarks systematically compare tabular models.
 I then use the data from BeyondArena to answer a question I was curious about: Does it help to ensemble multiple different TFMs?
 
 :::{.callout-tip}
@@ -75,7 +75,7 @@ Since then, many new TFMs were added to the [leaderboard](https://tabarena.ai/),
 At the time of writing, the BeyondArena roster contains 26 models, 18 of which are TFMs.
 
 
-# My Experiments: Ensembling Tabular Foundation Models
+# My Experiments: Ensembling Tabular Foundation Models (TFMs)
 
 Ensembling is one of the most reliable tricks for tabular data:
 Averaging the predictions of multiple models usually beats each individual model.
@@ -99,8 +99,7 @@ I streamed them and kept only the parts I needed (4.4 GB), which made all experi
 * **Statistics:** I first average the errors over the splits of a dataset, so each dataset counts once. I report the mean relative error reduction across datasets with a 95% bootstrap interval, the share of datasets that improved, and paired Wilcoxon tests (Holm-adjusted for multiple comparisons).
 
 For the third question, the stored predictions are not enough since they only contain TabPFN's output after its internal averaging.
-Here, I called the [TabPFN API](https://docs.priorlabs.ai/) with different numbers of internal ensemble members on the 84 BeyondArena datasets with at most 10k training rows (split 0).
-This took 420 API calls.
+Here, I called the [TabPFN API](https://docs.priorlabs.ai/) (420 times) with different numbers of internal ensemble members on the 84 BeyondArena datasets with at most 10k training rows (split 0).
 
 The [repository's README](https://github.com/stefanbschneider/beyondarena-ensemble#readme) follows the same structure as this section, with the full tables, additional checks, and the commands to reproduce everything.
 
