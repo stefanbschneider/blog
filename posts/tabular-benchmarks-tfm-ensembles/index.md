@@ -6,7 +6,7 @@ date: '2026-12-04'
 title: "Benchmarking Tabular Models and Ensembling Tabular Foundation Models"
 description: Why one-off comparisons of tabular models mislead, what TabArena and BeyondArena measure, and my results on ensembling multiple tabular foundation models.
 categories: [tabular data, foundation models, benchmarking, ensembling, tabarena, machine learning]
-image: images/equal_budget.png
+image: images/equal_budget_summary.png
 ---
 
 In my [previous post](../tabular-foundation-models/), I explained what tabular foundation models (TFMs) are and compared TabPFN against gradient boosting on a single dataset.
@@ -102,6 +102,8 @@ For the third question, the stored predictions are not enough since they only co
 Here, I called the [TabPFN API](https://docs.priorlabs.ai/) with different numbers of internal ensemble members on the 84 BeyondArena datasets with at most 10k training rows (split 0).
 This took 420 API calls.
 
+The [repository's README](https://github.com/stefanbschneider/beyondarena-ensemble#readme) follows the same structure as this section, with the full tables, additional checks, and the commands to reproduce everything.
+
 ## Result 1: Ensembling across TFMs helps, with fitted weights
 
 ![Left: Error reduction of ensembles across TFMs over the best single TFM (selected per task on validation). Right: Ensembles within a TFM family vs. ensembles of the same number of TFMs from different families.](images/tfm_pools.png)
@@ -109,6 +111,8 @@ This took 420 API calls.
 * Greedy ensemble selection over all 18 TFMs reduces the error of the best single TFM by **2.0% on average** (95% interval: 0.7% to 4.0%) and improves 73% of datasets.
 * Using only one TFM per family (10 models) works just as well (1.9%).
 * A simple average of all 18 TFMs with equal weights is **5.2% worse** than the best single TFM. The TFMs differ too much in quality, so the weights matter.
+
+Details: [Step 2 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-2-across-tfms-or-within-one).
 
 ## Result 2: The family matters less than the strength
 
@@ -128,6 +132,8 @@ All TFMs seem to make quite similar errors, presumably because they are all trai
 * Kumo Tabular and Seldon also predict faster than 8 TabPFN-3.5 members, so the pair is not even more expensive.
 * Weak partners (TabSwift, TabDPT) make the average **worse** than TabPFN-3.5 alone.
 
+Details: [Step 3 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-3-more-members-of-one-tfm-or-a-second-tfm-at-equal-compute).
+
 ## Bonus: A BeyondArena Ensemble
 
 TabArena has a "TabArena ensemble" across all its models that beats every single model.
@@ -139,6 +145,8 @@ BeyondArena does not have one yet, so I built one as well.
 * The reason: Some models (gradient-boosted trees, RealMLP, TabM) stop training early based on their validation data, which makes their validation scores too optimistic. Greedy ensemble selection trusts these scores and gives these models too much weight. The TabArena paper observed the same effect.
 * Ensembling only the 18 TFMs reaches the highest overall Elo of 1484. Excluding the five early-stopping models reaches 1477.
 * No ensemble wins everywhere: On large, temporal, and grouped tasks, the ensemble of all models is best by a wide margin. On tiny, small, and IID tasks, the TFM-only ensemble is best.
+
+Details, including the full leaderboard and the ensemble weights: [Step 4 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-4-a-cross-model-beyondarena-ensemble).
 
 ## Limitations
 
