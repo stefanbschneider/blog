@@ -74,7 +74,7 @@ Inside the model, the input table goes through three main steps:
 
 This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.
 
-## A Brief History of TFMs
+## A Brief History of Tabular Foundation Models
 
 TFMs evolved quickly over the last few years, from a promising proof of concept for tiny datasets to the state of the art on large benchmarks.
 Here are the main milestones:
@@ -132,7 +132,10 @@ Then we can use it like any other scikit-learn classifier:
 ```python
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score
+# to run open-source TabPFN locally 
 from tabpfn import TabPFNClassifier
+# to run latest TabPFN via the API client
+# from tabpfn_client import TabPFNClassifier
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
@@ -148,17 +151,14 @@ print("ROC AUC:", roc_auc_score(y_test, proba))
 That's it! No preprocessing pipeline and no hyperparameter tuning.
 `TabPFNRegressor` works the same way for regression tasks.
 
-
 # Example: TabPFN vs. Gradient Boosting
 
-To see how TabPFN compares to gradient boosting models in practice, I extended my [Kaggle notebook on airline passenger satisfaction](https://www.kaggle.com/code/stefanbschneider/airline-satisfaction-ml-cookbook).
-The notebook previously compared XGBoost, LightGBM, and CatBoost. Now, it also includes TabPFN.
+I created this [Kaggle notebook](https://www.kaggle.com/code/stefanbschneider/airline-satisfaction-tabpfn-vs-gradient-boosting) to compare TabPFN against typical gradient boosting methods (XGBoost, CatBoost, LightGBM) in terms of data handling and results.
 
 <!-- TODO: describe dataset (rows, features, target) and setup (subsample size, CV, metric, hardware) -->
 
 <!-- TODO: results figure, e.g., ROC AUC vs. training set size per model, plus fit and predict time -->
 
-<!-- TODO: results table -->
 
 <!-- TODO: short discussion of results -->
 
