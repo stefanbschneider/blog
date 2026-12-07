@@ -203,7 +203,7 @@ To see how the models compare with less data, I repeated the comparison with inc
 Here, TabPFN stands out more clearly.
 It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets.
 With just 500 training samples, TabPFN reaches a ROC AUC of 0.95.
-CatBoost needs around 2,500 samples to get there, XGBoost and LightGBM even more.
+CatBoost needs around 2,500 samples to get there and LightGBM around 5,000. XGBoost stays just below 0.95 even with 8,000 samples.
 With more training data, the other models catch up and the gap becomes smaller.
 
 Of course, this is just a single dataset.
