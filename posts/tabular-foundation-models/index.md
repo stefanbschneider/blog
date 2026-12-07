@@ -154,13 +154,57 @@ That's it! No preprocessing pipeline and no hyperparameter tuning.
 # Example: TabPFN vs. Gradient Boosting
 
 I created this [Kaggle notebook](https://www.kaggle.com/code/stefanbschneider/airline-satisfaction-tabpfn-vs-gradient-boosting) to compare TabPFN against typical gradient boosting methods (XGBoost, CatBoost, LightGBM) in terms of data handling and results.
+I also included a random forest as simple baseline.
 
-<!-- TODO: describe dataset (rows, features, target) and setup (subsample size, CV, metric, hardware) -->
+## Setup
 
-<!-- TODO: results figure, e.g., ROC AUC vs. training set size per model, plus fit and predict time -->
+The notebook uses the airline passenger satisfaction data from the [Kaggle Playground Series](https://www.kaggle.com/competitions/playground-series-s6e10).
+The goal is to predict whether a passenger is satisfied (binary classification) based on 21 features about the passenger and the flight, e.g., age, travel class, flight distance, delays, and ratings of different services like wifi or seat comfort.
+Four features are categorical and one has a few missing values.
 
+To keep the runtime short, I used a random subset of 10,000 rows out of the 700,000 rows in the original training data.
+All models use their default hyperparameters without any tuning and are evaluated with the same 5-fold cross validation (CV).
+I measure prediction quality with ROC AUC (area under the receiver operating characteristic curve) as well as the time for fitting and predicting.
+Everything ran on Kaggle with a T4 GPU, using the open-source TabPFN-3.5 model locally.
 
-<!-- TODO: short discussion of results -->
+In terms of data handling, the random forest needs the most work: Missing values need to be imputed and categorical features one-hot encoded.
+The gradient boosting models handle both out of the box, but need to be told which features are categorical.
+TabPFN works directly on the raw data.
+
+## Results
+
+![Prediction quality and time per model. Mean and standard deviation over the 5 CV folds.](images/results.png)
+
+| Model | ROC AUC | Fit time (s) | Predict time (s) |
+|---|---|---|---|
+| TabPFN | 0.958 ± 0.005 | 0.66 | 7.07 |
+| CatBoost | 0.955 ± 0.004 | 6.59 | 0.007 |
+| LightGBM | 0.954 ± 0.004 | 0.14 | 0.012 |
+| RandomForest | 0.952 ± 0.007 | 0.45 | 0.051 |
+| XGBoost | 0.949 ± 0.004 | 0.18 | 0.012 |
+
+All models reach quite similar prediction quality.
+TabPFN has the highest ROC AUC, followed by CatBoost.
+The differences are small and within the standard deviation across folds.
+Still, TabPFN was better than all other models in each of the five folds.
+
+The timings show the trade-off of TFMs nicely:
+Fitting TabPFN is fast because `fit()` only stores and preprocesses the data.
+The actual work happens in `predict()`, where TabPFN processes the training data together with the test samples.
+Predicting 2,000 test samples took around 7 seconds, which is several hundred times slower than for the gradient boosting models.
+CatBoost takes the longest to fit, mainly because it trains 1,000 trees by default, compared to 100 trees for XGBoost and LightGBM.
+
+## How Much Training Data Is Needed?
+
+To see how the models compare with less data, I repeated the comparison with increasing numbers of training samples, from 100 up to 8,000 (80% of the 10,000 rows in each CV fold).
+
+![ROC AUC vs. number of training samples. Mean and standard error over the 5 CV folds.](images/learning-curve.png)
+
+Here, TabPFN stands out more clearly.
+It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets.
+With just 500 training samples, TabPFN reaches a ROC AUC of 0.95.
+CatBoost needs around 2,500 samples to get there, XGBoost and LightGBM even more.
+With more training data, the other models catch up and the gap becomes smaller.
 
 Of course, this is just a single dataset.
 The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at.
