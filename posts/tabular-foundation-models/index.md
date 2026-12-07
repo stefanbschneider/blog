@@ -1,12 +1,12 @@
 ---
 aliases:
 - /tabular-foundation-models
-draft: true
+draft: false
 date: '2026-11-27'
 title: "Understanding Tabular Foundation Models"
 description: My notes for understanding tabular foundation models and comparing them hands-on against typical gradient boosting.
 categories: [tabpfn, python, tabular data, foundation models, machine learning, xgboost]
-image: images/tabpfn.png
+image: images/tabpfn-training.png
 ---
 
 In enterprise, research, health care, finance, etc., most machine learning happens on tabular data, i.e., tables with rows (samples) and columns (features).
