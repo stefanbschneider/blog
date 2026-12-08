@@ -122,7 +122,7 @@ First, install it with (see [docs](https://docs.priorlabs.ai/quickstart)):
 # install open-source version; runs locally
 pip install tabpfn
 
-# install latest, most powerfull version via client (needs an API key)
+# install latest, most powerful version via client (needs an API key)
 pip install --upgrade tabpfn-client
 export TABPFN_TOKEN="<your-api-key>"
 ```
@@ -154,7 +154,7 @@ That's it! No preprocessing pipeline and no hyperparameter tuning.
 # Example: TabPFN vs. Gradient Boosting
 
 I created this [Kaggle notebook](https://www.kaggle.com/code/stefanbschneider/airline-satisfaction-tabpfn-vs-gradient-boosting) to compare TabPFN against typical gradient boosting methods (XGBoost, CatBoost, LightGBM) in terms of data handling and results.
-I also included a random forest as simple baseline.
+I also included a random forest as a simple baseline.
 
 ## Setup
 
@@ -163,7 +163,7 @@ The goal is to predict whether a passenger is satisfied (binary classification) 
 Four features are categorical and one has a few missing values.
 
 To keep the runtime short, I used a random subset of 10,000 rows out of the 700,000 rows in the original training data.
-All models use their default hyperparameters without any tuning and are evaluated with the same 5-fold cross validation (CV).
+All models use their default hyperparameters without any tuning and are evaluated with the same 5-fold cross-validation (CV).
 I measure prediction quality with ROC AUC (area under the receiver operating characteristic curve) as well as the time for fitting and predicting.
 Everything ran on Kaggle with a T4 GPU, using the open-source TabPFN-3.5 model locally.
 
@@ -209,12 +209,12 @@ With more training data, the other models catch up and the gap becomes smaller.
 Of course, this is just a single dataset.
 The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at.
 To compare different approaches properly, we need a systematic benchmark across many datasets.
-This is the topic of my [next blog post](TODO).
+This is the topic of my next blog post (WIP).
 
 
 # What's Next?
 
-* [Next post: Benchmarking tabular models and ensembling TFMs](TODO)
+* Next post: Benchmarking tabular models and ensembling TFMs (WIP)
 * [TabPFN on GitHub](https://github.com/PriorLabs/TabPFN) and the [TabPFN docs](https://docs.priorlabs.ai/)
 * [TabPFN paper in Nature](https://www.nature.com/articles/s41586-024-08328-6) by Hollmann et al.
 * [TabArena leaderboard](https://tabarena.ai/) comparing tabular models across many datasets
