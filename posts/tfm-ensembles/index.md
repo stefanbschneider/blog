@@ -22,7 +22,7 @@ This is the third of three posts. The [first post](../tabular-foundation-models/
 On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average.
 At equal compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5's own internal ensemble (about 4% vs. 0.4% lower error on small datasets).
 The gains are modest, vary across datasets, and depend on the second model being strong.
-All code and results are in my [beyondarena-ensemble repository](https://github.com/stefanbschneider/beyondarena-ensemble).
+All code and results are in my [tfm-ensemble repository](https://github.com/stefanbschneider/tfm-ensemble).
 :::
 
 
@@ -53,7 +53,7 @@ I streamed them and kept only the parts I needed (4.4 GB), which made all experi
 For the third question, the stored predictions are not enough since they only contain TabPFN's output after its internal averaging.
 Here, I called the [TabPFN API](https://docs.priorlabs.ai/) (420 times) with different numbers of internal ensemble members on the 84 BeyondArena datasets with at most 10k training rows (split 0).
 
-The [repository's README](https://github.com/stefanbschneider/beyondarena-ensemble#readme) follows the same structure as this section, with the full tables, additional checks, and the commands to reproduce everything.
+The [repository's README](https://github.com/stefanbschneider/tfm-ensemble#readme) follows the same structure as this section, with the full tables, additional checks, and the commands to reproduce everything.
 
 
 # Results
@@ -66,7 +66,7 @@ The [repository's README](https://github.com/stefanbschneider/beyondarena-ensemb
 * Using only one TFM per family (10 models) works just as well (1.9%).
 * A simple average of all 18 TFMs with equal weights is **5.2% worse** than the best single TFM. The TFMs differ too much in quality, so the weights matter.
 
-Details: [Step 2 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-2-across-tfms-or-within-one).
+Details: [Step 2 in the repository](https://github.com/stefanbschneider/tfm-ensemble#step-2-across-tfms-or-within-one).
 
 ## Result 2: The family matters less than the strength
 
@@ -86,7 +86,7 @@ All TFMs seem to make quite similar errors, presumably because they are all trai
 * Kumo Tabular and Seldon also predict faster than 8 TabPFN-3.5 members, so the pair is not even more expensive.
 * Weak partners (TabSwift, TabDPT) make the average **worse** than TabPFN-3.5 alone.
 
-Details: [Step 3 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-3-more-members-of-one-tfm-or-a-second-tfm-at-equal-compute).
+Details: [Step 3 in the repository](https://github.com/stefanbschneider/tfm-ensemble#step-3-more-members-of-one-tfm-or-a-second-tfm-at-equal-compute).
 
 
 # Bonus: A BeyondArena Ensemble
@@ -101,7 +101,7 @@ BeyondArena does not have one yet, so I built one as well.
 * Ensembling only the 18 TFMs reaches the highest overall Elo of 1484. Excluding the five early-stopping models reaches 1477.
 * No ensemble wins everywhere: On large, temporal, and grouped tasks, the ensemble of all models is best by a wide margin. On tiny, small, and IID tasks, the TFM-only ensemble is best.
 
-Details, including the full leaderboard and the ensemble weights: [Step 4 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-4-a-cross-model-beyondarena-ensemble).
+Details, including the full leaderboard and the ensemble weights: [Step 4 in the repository](https://github.com/stefanbschneider/tfm-ensemble#step-4-a-cross-model-beyondarena-ensemble).
 
 
 # Limitations
@@ -121,14 +121,14 @@ Using the predictions stored by BeyondArena, I found that ensembling different T
 Spending extra compute on a second strong TFM pays off much more than adding more internal ensemble members to one TFM.
 Whether the TFMs come from the same family matters much less than how strong they are.
 
-All code, results, and further details are in my [beyondarena-ensemble repository](https://github.com/stefanbschneider/beyondarena-ensemble).
+All code, results, and further details are in my [tfm-ensemble repository](https://github.com/stefanbschneider/tfm-ensemble).
 
 
 # What's Next?
 
 * [First post: Understanding tabular foundation models](../tabular-foundation-models/)
 * [Second post: Benchmarking tabular models](../tabular-benchmarks/)
-* [My beyondarena-ensemble repository](https://github.com/stefanbschneider/beyondarena-ensemble) with code, results, and details
+* [My tfm-ensemble repository](https://github.com/stefanbschneider/tfm-ensemble) with code, results, and details
 * [TabArena leaderboard](https://tabarena.ai/) and [code](https://github.com/autogluon/tabarena)
 * [TabArena paper](https://arxiv.org/abs/2506.16791) by Erickson et al.
 * [BeyondArena paper: "Beyond IID: How General Are Tabular Foundation Models, Really?"](https://arxiv.org/abs/2606.30410)
