@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://stefanbschneider.github.io/blog/posts/agentic-travel-planning/index.html</loc>
-    <lastmod>2026-12-08T19:47:56.572Z</lastmod>
+    <lastmod>2026-12-08T19:59:46.452Z</lastmod>
   </url>
   <url>
     <loc>https://stefanbschneider.github.io/blog/posts/google-analytics-track-links/index.html</loc>
@@ -17,60 +17,72 @@
     <lastmod>2023-12-10T16:33:32.540Z</lastmod>
   </url>
   <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/pytorch-django/index.html</loc>
-    <lastmod>2023-12-10T16:26:17.055Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/django-heroku/index.html</loc>
-    <lastmod>2023-12-21T06:21:33.257Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/django-bootstrap/index.html</loc>
-    <lastmod>2023-12-10T14:37:57.667Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/my-first-project/index.html</loc>
-    <lastmod>2023-12-10T16:32:31.686Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/pytorch-getting-started/index.html</loc>
-    <lastmod>2023-12-10T15:22:39.933Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/partial-observability/index.html</loc>
-    <lastmod>2023-12-10T16:36:21.604Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/deepcomp/index.html</loc>
-    <lastmod>2026-04-12T18:21:03.471Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/test-markdown-post/index.html</loc>
-    <lastmod>2023-12-10T14:50:11.874Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/test-notebook-post/index.html</loc>
-    <lastmod>2023-12-10T16:36:31.247Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/question-answering-huggingface/index.html</loc>
-    <lastmod>2025-01-17T10:22:31.843Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/fastmcp/index.html</loc>
-    <lastmod>2026-04-12T19:22:55.508Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/rllib-private-cluster/index.html</loc>
-    <lastmod>2023-12-10T16:34:22.008Z</lastmod>
+    <loc>https://stefanbschneider.github.io/blog/posts/llm-fine-tuning/index.html</loc>
+    <lastmod>2025-02-10T22:00:33.436Z</lastmod>
   </url>
   <url>
     <loc>https://stefanbschneider.github.io/blog/posts/generative-qa/index.html</loc>
     <lastmod>2025-02-10T12:39:10.411Z</lastmod>
   </url>
   <url>
-    <loc>https://stefanbschneider.github.io/blog/posts/llm-fine-tuning/index.html</loc>
-    <lastmod>2025-02-10T22:00:33.436Z</lastmod>
+    <loc>https://stefanbschneider.github.io/blog/posts/rllib-private-cluster/index.html</loc>
+    <lastmod>2023-12-10T16:34:22.008Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/fastmcp/index.html</loc>
+    <lastmod>2026-04-12T19:22:55.508Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/tfm-ensembles/index.html</loc>
+    <lastmod>2026-12-08T19:59:50.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/tabular-benchmarks/index.html</loc>
+    <lastmod>2026-12-08T19:59:50.411Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/test-notebook-post/index.html</loc>
+    <lastmod>2023-12-10T16:36:31.247Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/test-markdown-post/index.html</loc>
+    <lastmod>2023-12-10T14:50:11.874Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/deepcomp/index.html</loc>
+    <lastmod>2026-04-12T18:21:03.471Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/partial-observability/index.html</loc>
+    <lastmod>2023-12-10T16:36:21.604Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/pytorch-getting-started/index.html</loc>
+    <lastmod>2023-12-10T15:22:39.933Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/question-answering-huggingface/index.html</loc>
+    <lastmod>2025-01-17T10:22:31.843Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/my-first-project/index.html</loc>
+    <lastmod>2023-12-10T16:32:31.686Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/django-bootstrap/index.html</loc>
+    <lastmod>2023-12-10T14:37:57.667Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/django-heroku/index.html</loc>
+    <lastmod>2023-12-21T06:21:33.257Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/pytorch-django/index.html</loc>
+    <lastmod>2023-12-10T16:26:17.055Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stefanbschneider.github.io/blog/posts/tabular-foundation-models/index.html</loc>
+    <lastmod>2026-12-08T19:59:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://stefanbschneider.github.io/blog/posts/understanding-transformers-attention/index.html</loc>

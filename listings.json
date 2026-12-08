@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/tfm-ensembles/index.html",
+      "/posts/tabular-benchmarks/index.html",
+      "/posts/tabular-foundation-models/index.html",
       "/posts/agentic-travel-planning/index.html",
       "/posts/fastmcp/index.html",
       "/posts/llm-fine-tuning/index.html",

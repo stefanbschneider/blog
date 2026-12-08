@@ -240,7 +240,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average. At equal compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5’s own internal ensemble (about 4% vs.&nbsp;0.4% lower error on small datasets). The gains are modest, vary across datasets, and depend on the second model being strong. All code and results are in my <a href="https://github.com/stefanbschneider/tfm-ensemble">tfm-ensemble repository</a>.</p>
+<p>On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average. At equal or lower compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5’s own internal ensemble (about 4% vs.&nbsp;0.4% lower error on average on small datasets). The gains are modest, vary across datasets, and depend on the second model being strong. All code and results are in my <a href="https://github.com/stefanbschneider/tfm-ensemble">tfm-ensemble repository</a>.</p>
 </div>
 </div>
 <section id="why-ensemble-tfms" class="level1">
@@ -284,20 +284,20 @@ Note
 <section id="result-2-the-family-matters-less-than-the-strength" class="level2">
 <h2 class="anchored" data-anchor-id="result-2-the-family-matters-less-than-the-strength">Result 2: The family matters less than the strength</h2>
 <p>Combining TFMs from different families helps slightly more than combining TFMs from the same family (right side of the figure above). However, the difference is small and only significant for one family (Kumo), and just barely.</p>
-<p>When looking at all 153 pairs of TFMs, what really decides whether a pair helps is how strong the added model is. Once I account for that, I could not detect any effect of the family. All TFMs seem to make quite similar errors, presumably because they are all trained on similar synthetic data.</p>
+<p>When looking at all 153 pairs of TFMs, what really decides whether a pair helps is how strong the added model is. Once I account for that, I could not detect any effect of the family. All TFMs make quite similar errors (their residuals correlate at about 0.95, only slightly more within a family), presumably because they are all trained on similar synthetic data.</p>
 </section>
 <section id="result-3-a-second-tfm-beats-more-members-of-the-same-tfm" class="level2">
 <h2 class="anchored" data-anchor-id="result-3-a-second-tfm-beats-more-members-of-the-same-tfm">Result 3: A second TFM beats more members of the same TFM</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/equal_budget.png" class="img-fluid figure-img"></p>
-<figcaption>Equal-budget comparison on the 84 small BeyondArena datasets. Each bar compares averaging TabPFN-3.5 (8 members) with another TFM against TabPFN-3.5 with 16 members. The grey bar shows the gain of going from 8 to 16 members.</figcaption>
+<figcaption>Comparison on the 84 small BeyondArena datasets. Each bar compares averaging TabPFN-3.5 (8 members) with another TFM against TabPFN-3.5 with 16 members. The grey bar shows the gain of going from 8 to 16 members.</figcaption>
 </figure>
 </div>
 <ul>
 <li>TabPFN-3.5’s internal ensemble is already saturated: going from 8 to 16 members lowers the error by only <strong>0.4%</strong> on average.</li>
-<li>Averaging 8 TabPFN-3.5 members with <strong>Kumo Tabular, LimiX-2, Seldon, or TabFM</strong> instead lowers the error by <strong>4.0% to 4.5%</strong> compared to 16 TabPFN-3.5 members.</li>
-<li>Kumo Tabular and Seldon also predict faster than 8 TabPFN-3.5 members, so the pair is not even more expensive.</li>
+<li>Averaging 8 TabPFN-3.5 members with <strong>Kumo Tabular, LimiX-2, Seldon, or TabFM</strong> instead lowers the error by <strong>4.0% to 4.5%</strong> on average compared to 16 TabPFN-3.5 members (median: 0.5% to 1%).</li>
+<li>Kumo Tabular and Seldon predict faster than 8 TabPFN-3.5 members, so these pairs cost no more than 16 TabPFN-3.5 members. LimiX-2 and TabFM are 9 to 17 times slower, so they only win at a much higher compute budget.</li>
 <li>Weak partners (TabSwift, TabDPT) make the average <strong>worse</strong> than TabPFN-3.5 alone.</li>
 </ul>
 <p>Details: <a href="https://github.com/stefanbschneider/tfm-ensemble#step-3-more-members-of-one-tfm-or-a-second-tfm-at-equal-compute">Step 3 in the repository</a>.</p>
@@ -314,9 +314,9 @@ Note
 </div>
 <ul>
 <li>Ensembling all 26 models only slightly beats the best single model (Kumo Tabular) on <code>core2k</code> (Elo 1433 vs.&nbsp;1415), and the difference is not significant per dataset.</li>
-<li>The reason: Some models (gradient-boosted trees, RealMLP, TabM) stop training early based on their validation data, which makes their validation scores too optimistic. Greedy ensemble selection trusts these scores and gives these models too much weight. The TabArena paper observed the same effect.</li>
-<li>Ensembling only the 18 TFMs reaches the highest overall Elo of 1484. Excluding the five early-stopping models reaches 1477.</li>
-<li>No ensemble wins everywhere: On large, temporal, and grouped tasks, the ensemble of all models is best by a wide margin. On tiny, small, and IID tasks, the TFM-only ensemble is best.</li>
+<li>A likely reason: Some models (gradient-boosted trees, RealMLP, TabM) stop training early based on their validation data, which makes their validation scores too optimistic. Greedy ensemble selection trusts these scores and gives these models too much weight. The TabArena paper observed the same effect.</li>
+<li>Ensembling only the 18 TFMs reaches the highest overall Elo of 1484 and, unlike the ensemble of all models, reduces the error of Kumo Tabular significantly (by 2.6% on average). Excluding the five early-stopping models reaches 1477.</li>
+<li>No ensemble wins everywhere: On large, temporal, and grouped tasks, the ensemble of all models is clearly best. On small and IID tasks, the TFM-only ensemble is best; on tiny tasks, it only ties the best single model.</li>
 </ul>
 <p>Details, including the full leaderboard and the ensemble weights: <a href="https://github.com/stefanbschneider/tfm-ensemble#step-4-a-cross-model-beyondarena-ensemble">Step 4 in the repository</a>.</p>
 </section>
@@ -425,7 +425,7 @@ Note
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/stefanbschneider\.github\.io\/blog\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

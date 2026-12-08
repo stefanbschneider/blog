@@ -309,7 +309,7 @@ Note
 <h1>How to Read the Leaderboard</h1>
 <p>The <a href="https://tabarena.ai/">leaderboard</a> has a lot of numbers. These are the ones I find most useful:</p>
 <ul>
-<li><strong>Elo:</strong> The main ranking. Each pair of models is compared on each dataset, and the Elo score summarizes all these “matches” like in chess. A reference model is fixed at 1000 (on TabArena, a random forest with default hyperparameters). A 100-point gap means the stronger model wins about 64% of the comparisons. The leaderboard also shows a confidence interval: Models whose intervals overlap are not clearly different.</li>
+<li><strong>Elo:</strong> The main ranking. Each pair of models is compared on each dataset, and the Elo score summarizes all these “matches” like in chess. A reference model is fixed at 1000 (on TabArena, a random forest with default hyperparameters). A 100-point gap means the stronger model wins about 64% of the comparisons. The leaderboard also shows a confidence interval. Overlapping intervals are a warning sign, but they do not prove that two models are equally good: Both are evaluated on the same datasets, so a paired comparison per dataset can still find a clear difference.</li>
 <li><strong>Improvability:</strong> How much lower the error would be on a dataset by switching to the best model there, averaged over datasets. It is easier to interpret than Elo: For a model with an improvability of 8%, the best model on each dataset has, on average, an 8% lower error.</li>
 <li><strong>Default, tuned, and tuned + ensembled:</strong> Most models appear several times. Comparing these rows shows how much a model depends on tuning. TFMs usually only have a default entry since they are not tuned.</li>
 <li><strong>Train and predict time:</strong> Strong models are often slow. For production use, the prediction time can matter as much as the accuracy.</li>
@@ -435,7 +435,7 @@ Note
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/stefanbschneider\.github\.io\/blog\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

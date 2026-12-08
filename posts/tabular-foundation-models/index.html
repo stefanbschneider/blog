@@ -260,7 +260,7 @@ cookieconsent.run({
 
 
 <p>In enterprise, research, health care, finance, etc., most machine learning happens on tabular data, i.e., tables with rows (samples) and columns (features). For years, gradient-boosted decision trees like <a href="https://xgboost.readthedocs.io/">XGBoost</a>, <a href="https://lightgbm.readthedocs.io/">LightGBM</a>, and <a href="https://catboost.ai/">CatBoost</a> have been the default choice for such data. Deep learning has been very successful for text and images, but on tables it usually could not beat a well-tuned gradient boosting model.</p>
-<p>Tabular foundation models (TFMs) like <a href="https://github.com/PriorLabs/TabPFN">TabPFN</a> take a different approach. Over the last months, I looked into TFMs in more detail and found them quite impressive. In this blog post, I explain what TFMs are and how they differ from the usual data science workflow. I then show how to use TabPFN in just a few lines of Python and compare it against gradient boosting on a simple example. In this example, TabPFN reaches the same accuracy with 500 training samples that CatBoost only reaches with around 2,500.</p>
+<p>Tabular foundation models (TFMs) like <a href="https://github.com/PriorLabs/TabPFN">TabPFN</a> take a different approach. Over the last months, I looked into TFMs in more detail and found them quite impressive. In this blog post, I explain what TFMs are and how they differ from the usual data science workflow. I then show how to use TabPFN in just a few lines of Python and compare it against gradient boosting on a simple example. In this example, TabPFN reaches the same ROC AUC with 500 training samples that CatBoost only reaches with around 2,500.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -271,7 +271,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This is the first of two posts. In the second post (WIP), I look at how to benchmark tabular models systematically and how ensembling multiple TFMs can improve predictions further.</p>
+<p>This is the first of three posts. The <a href="../tabular-benchmarks/">second post</a> looks at how to benchmark tabular models systematically. The <a href="../tfm-ensembles/">third post</a> studies whether ensembling multiple TFMs can improve predictions further.</p>
 </div>
 </div>
 <section id="the-usual-workflow-for-tabular-data" class="level1">
@@ -323,7 +323,7 @@ Note
 <li><strong>Row-wise attention:</strong> All features within a row attend to each other. The result is one token per row (sample).</li>
 <li><strong>Cross-row attention:</strong> The training rows attend to each other and the test rows attend to the training rows. Test rows do not attend to each other, so the prediction for one test sample does not depend on the other test samples.</li>
 </ol>
-<p>This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.</p>
+<p>This way, the model can handle tables of different sizes, and its predictions do not depend on the order of the rows. To also become robust to the order of the columns and to preprocessing choices, TabPFN averages several forward passes with shuffled columns and different preprocessing (an internal ensemble).</p>
 </section>
 <section id="a-brief-history-of-tabular-foundation-models" class="level2">
 <h2 class="anchored" data-anchor-id="a-brief-history-of-tabular-foundation-models">A Brief History of Tabular Foundation Models</h2>
@@ -356,7 +356,7 @@ Note
 <ul>
 <li><strong>Compute cost:</strong> Predictions are slower and need more memory than with gradient boosting since the model processes the entire training data for each prediction. Ideally, TFMs run on a GPU. One approach to speed up predictions in production is to distill a TFM into a small neural network or tree ensemble.</li>
 <li><strong>Dataset size:</strong> There are limits on how large the training data can be. TabPFN-3.5 supports up to 1 million rows and 20,000 features, with up to 6,000 features recommended. Row and feature limits trade off, so both maximums cannot necessarily be used at the same time. Still, this is a big step up from the TabPFN paper in Nature from early 2025, which focused on datasets with up to 10,000 samples, and the recently released TabPFN-4 scales to 10 million rows.</li>
-<li><strong>Non-IID data:</strong> Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other non-IID dependencies. I cover this in more detail in my next post.</li>
+<li><strong>Non-IID data:</strong> Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other non-IID dependencies. I cover this in more detail in my <a href="../tabular-benchmarks/">next post</a>.</li>
 <li><strong>Multiple tables and text:</strong> In practice, data is often spread across multiple related tables or contains free text. Relational foundation models (e.g., KumoRFM) and the text support in TabPFN-3.5 address this.</li>
 <li><strong>Licensing:</strong> Several of the strongest TFMs come with non-commercial licenses. For example, the model weights of TabPFN 2.5 and later can be used for research and evaluation but not in production. Others, like Kumo Tabular, allow commercial use.</li>
 </ul>
@@ -421,36 +421,36 @@ Note
 <tr class="odd">
 <td>TabPFN</td>
 <td>0.958 ± 0.005</td>
-<td>0.66</td>
-<td>7.07</td>
+<td>0.70</td>
+<td>6.92</td>
 </tr>
 <tr class="even">
 <td>CatBoost</td>
 <td>0.955 ± 0.004</td>
-<td>6.59</td>
+<td>7.11</td>
 <td>0.007</td>
 </tr>
 <tr class="odd">
 <td>LightGBM</td>
 <td>0.954 ± 0.004</td>
-<td>0.14</td>
-<td>0.012</td>
+<td>0.15</td>
+<td>0.013</td>
 </tr>
 <tr class="even">
 <td>RandomForest</td>
 <td>0.952 ± 0.007</td>
-<td>0.45</td>
-<td>0.051</td>
+<td>0.51</td>
+<td>0.057</td>
 </tr>
 <tr class="odd">
 <td>XGBoost</td>
 <td>0.949 ± 0.004</td>
-<td>0.18</td>
+<td>0.19</td>
 <td>0.012</td>
 </tr>
 </tbody>
 </table>
-<p>All models reach quite similar prediction quality. TabPFN has the highest ROC AUC, followed by CatBoost. The differences are small and within the standard deviation across folds. Still, TabPFN was better than all other models in each of the five folds.</p>
+<p>All models reach quite similar prediction quality. TabPFN has the highest ROC AUC, followed by CatBoost. The differences are small and within the standard deviation across folds. This standard deviation mostly reflects that some folds are easier than others for all models, though. Comparing the models fold by fold, TabPFN was better than all other models in each of the five folds, but often only by a small margin.</p>
 <p>The timings show the trade-off of TFMs nicely: Fitting TabPFN is fast because <code>fit()</code> only stores and preprocesses the data. The actual work happens in <code>predict()</code>, where TabPFN processes the training data together with the test samples. Predicting 2,000 test samples took around 7 seconds, which is several hundred to a thousand times slower than for the gradient boosting models. CatBoost takes the longest to fit, mainly because it trains 1,000 trees by default, compared to 100 trees for XGBoost and LightGBM.</p>
 </section>
 <section id="how-much-training-data-is-needed" class="level2">
@@ -463,7 +463,7 @@ Note
 </figure>
 </div>
 <p>Here, TabPFN stands out more clearly. It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets. With just 500 training samples, TabPFN reaches a ROC AUC of 0.95. CatBoost needs around 2,500 samples to get there and LightGBM around 5,000. XGBoost stays just below 0.95 even with 8,000 samples. With more training data, the other models catch up and the gap becomes smaller.</p>
-<p>Of course, this is just a single dataset. The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at. To compare different approaches properly, we need a systematic benchmark across many datasets. This is the topic of my next blog post (WIP).</p>
+<p>Of course, this is just a single dataset. The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at. To compare different approaches properly, we need a systematic benchmark across many datasets. This is the topic of my <a href="../tabular-benchmarks/">next blog post</a>.</p>
 </section>
 </section>
 <section id="when-to-use-a-tfm" class="level1">
@@ -473,12 +473,13 @@ Note
 <li><strong>Try a TFM first</strong> if you need good predictions quickly, without spending time on tuning, especially when the training data is small to medium-sized.</li>
 <li><strong>Stick with gradient boosting</strong> if you need very fast or cheap predictions in production, have no GPU, or cannot use the TFM’s license.</li>
 </ul>
-<p>Note that this is changing fast. Until recently, TFMs were mainly suitable for small datasets with IID samples. Newer versions like TabPFN-3.5 and TabPFN-4 also work well on large and non-IID datasets. Hence, it is worth trying TFMs even on datasets where they would have been out of reach a year ago.</p>
+<p>Note that this is changing fast. Until recently, TFMs were mainly suitable for small datasets with IID samples. Newer versions like TabPFN-3.5 and TabPFN-4 target large and non-IID datasets as well, although independent benchmarks still show gradient boosting and tuned deep learning models ahead on many such datasets (see my <a href="../tabular-benchmarks/">next post</a>). Still, it is worth trying TFMs even on datasets where they would have been out of reach a year ago.</p>
 </section>
 <section id="whats-next" class="level1">
 <h1>What’s Next?</h1>
 <ul>
-<li>Next post: Benchmarking tabular models and ensembling TFMs (WIP)</li>
+<li><a href="../tabular-benchmarks/">Next post: Benchmarking tabular models</a></li>
+<li><a href="../tfm-ensembles/">Third post: Ensembling tabular foundation models</a></li>
 <li><a href="https://github.com/PriorLabs/TabPFN">TabPFN on GitHub</a> and the <a href="https://docs.priorlabs.ai/">TabPFN docs</a></li>
 <li><a href="https://www.nature.com/articles/s41586-024-08328-6">TabPFN paper in Nature</a> by Hollmann et al.</li>
 <li><a href="https://tabarena.ai/">TabArena leaderboard</a> comparing tabular models across many datasets</li>
@@ -561,7 +562,7 @@ Note
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/stefanbschneider\.github\.io\/blog\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
