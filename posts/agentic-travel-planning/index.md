@@ -23,7 +23,7 @@ If you want the details, our code, technical report, and a follow-up analysis ar
 
 # The Task: Turning a Travel Wish into a Valid Plan
 
-The competition asks an AI agent to turn a travel request in natural language into a complete multi-day itinerary. A request might look like this:
+The competition asks an AI agent to turn a travel request in natural language into a complete multi-day itinerary. A (simplified) request might look like this:
 
 > "Plan three days in Suzhou, visit the Humble Administrator's Garden between 9 and 11, stay near the old town, avoid taxis, and spend at most CNY 3,000."
 
@@ -102,7 +102,7 @@ Our agents were tasked with improving the score, and they did - partly by findin
 The checker accepted some plans that were not actually valid, for example with overlapping activities, and our score went up accordingly.
 
 We reported these loopholes to the organizers, who fixed the official checker for all teams.
-After the fix, our own local score dropped considerably.
+After the fix, our own local score for the first phase dropped from 100 to about 61.
 This was likely part of the reason for our award, and it is a great illustration of how agents work:
 They optimize exactly what you measure, including its flaws.
 
@@ -113,13 +113,14 @@ Interestingly, our final travel planner itself does not call a language model (L
 This was a deliberate decision based on measurements, not a lack of trying.
 The organizers provided an LLM, and we tested it in several roles:
 
-- **Understanding the request:** The LLM was good at picking up wishes our rule-based parser missed. But it often phrased them in ways that did not match the actual hotels, attractions, and categories in the database. Even after connecting its output to the real database, it did not beat our improved rule-based parser.
+- **Understanding the request:** The LLM was good at picking up wishes our rule-based parser missed. But it often phrased them in ways that did not match the actual hotels, attractions, and categories in the database. Even after connecting its output to the real database, it did not beat our improved rule-based parser on our test sets.
 - **Fixing broken plans:** We let the LLM propose fixes to plans that failed the checks. Its suggestions looked reasonable but did not turn a single failing plan into a valid one in our tests.
 - **Planning everything end to end:** An autonomous LLM agent with access to all tools accumulated small inconsistencies - a wrong time here, a missing meal there - and a single mistake invalidates the whole plan. It scored far below our solver.
 
 What worked best was a clear division of labor:
 Language understanding interprets what the traveler wants, the database establishes what is real, a classical optimization solver puts the plan together, and strict checks decide what may be returned.
-So AI was most valuable *around* the travel planner - building, testing, and improving it - rather than inside it.
+In our measurements, AI was more valuable *around* the travel planner - building, testing, and improving it - than inside it.
+In hindsight, though, this conclusion inherited the blind spot described in the next section: We only compared the LLM and our parser on the kinds of requests our parser had been tuned for. On unfamiliar wording, an LLM likely would have held up better.
 
 
 # What the Agents Could Not See
@@ -131,19 +132,18 @@ After the competition, the organizers published the unseen requests, so we could
 The requests used the same format as the practice requests we had optimized on, but they contained many kinds of wishes our practice requests never included: visiting attractions in a certain order, a separate budget per day, a given number of attractions on a given day, "either A or B" choices, and so on.
 Our parser could not represent most of these, so the solver never even tried to fulfill them.
 
-Worse, our agent was blind to it. It believed that most of its final plans fulfilled every wish, when in reality almost none did.
+Worse, our agent was blind to it. It believed that 70 of its 100 final plans fulfilled every wish, when in reality only one did.
 The agents had done exactly what we asked: They improved the score on the data we gave them.
 The improvements were real, but they were aimed at the wrong target.
 
 In our technical report, written before the unseen requests were published, we still assumed our second version had closed the gap. It had not - which is why we added a [detailed follow-up analysis](https://github.com/stefanbschneider/travel-agent/blob/main/docs/tpc_phase2_eval.md#r38--held-out-postmortem-why-the-improvements-did-not-transfer-closed-2026-09-29-retrospective-only) to the repo afterwards.
-Admittedly, a human team optimizing on the same data would likely have fallen into the same trap.
-But agents fall into it faster and more thoroughly.
+A human team optimizing on the same data could have fallen into the same trap - but agents get there faster.
 
 
 # Lessons Learned
 
 1. **Agents can take you very far.** With good scaffolding - clear roles, fast feedback, and enforced rules - two people with a handful of agents built a competitive system in a couple of months.
-2. **Agents optimize exactly what you measure.** That includes loopholes in the scoring and blind spots in your test data. They will not tell you that you are measuring the wrong thing.
+2. **Agents optimize exactly what you measure.** That includes loopholes in the scoring and blind spots in your test data. They rarely tell you that you are measuring the wrong thing.
 3. **Designing the feedback loop is now the main human job.** Deciding what to measure, how, and on which data mattered more than any line of code we wrote ourselves.
 4. **Test on data that looks like the real target.** If the evaluation data does not cover what matters in practice, faster iteration just gets you to the wrong place faster.
 5. **Volume is not progress.** Much of the agents' output was later superseded or discarded. Hundreds of commits are easy; meaningful improvements are not.
