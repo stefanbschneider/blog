@@ -20,7 +20,7 @@ I then show how to use TabPFN in just a few lines of Python and compare it again
 In this example, TabPFN reaches the same accuracy with 500 training samples that CatBoost only reaches with around 2,500.
 
 :::{.callout-note}
-This is the first of two posts. In the second post (WIP), I look at how to benchmark tabular models systematically and how ensembling multiple TFMs can improve predictions further.
+This is the first of three posts. The [second post](../tabular-benchmarks/) looks at how to benchmark tabular models systematically. The [third post](../tfm-ensembles/) studies whether ensembling multiple TFMs can improve predictions further.
 :::
 
 
@@ -109,7 +109,7 @@ TFMs are still a young field with some limitations, most of which are areas of a
 
 * **Compute cost:** Predictions are slower and need more memory than with gradient boosting since the model processes the entire training data for each prediction. Ideally, TFMs run on a GPU. One approach to speed up predictions in production is to distill a TFM into a small neural network or tree ensemble.
 * **Dataset size:** There are limits on how large the training data can be. TabPFN-3.5 supports up to 1 million rows and 20,000 features, with up to 6,000 features recommended. Row and feature limits trade off, so both maximums cannot necessarily be used at the same time. Still, this is a big step up from the TabPFN paper in Nature from early 2025, which focused on datasets with up to 10,000 samples, and the recently released TabPFN-4 scales to 10 million rows.
-* **Non-IID data:** Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other non-IID dependencies. I cover this in more detail in my next post.
+* **Non-IID data:** Most benchmarks assume independent and identically distributed (IID) samples with a random train/test split. Real-world data often has temporal shifts, groups, or other non-IID dependencies. I cover this in more detail in my [next post](../tabular-benchmarks/).
 * **Multiple tables and text:** In practice, data is often spread across multiple related tables or contains free text. Relational foundation models (e.g., KumoRFM) and the text support in TabPFN-3.5 address this.
 * **Licensing:** Several of the strongest TFMs come with non-commercial licenses. For example, the model weights of TabPFN 2.5 and later can be used for research and evaluation but not in production. Others, like Kumo Tabular, allow commercial use.
 
@@ -211,7 +211,7 @@ With more training data, the other models catch up and the gap becomes smaller.
 Of course, this is just a single dataset.
 The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at.
 To compare different approaches properly, we need a systematic benchmark across many datasets.
-This is the topic of my next blog post (WIP).
+This is the topic of my [next blog post](../tabular-benchmarks/).
 
 
 # When to Use a TFM?
@@ -229,7 +229,8 @@ Hence, it is worth trying TFMs even on datasets where they would have been out o
 
 # What's Next?
 
-* Next post: Benchmarking tabular models and ensembling TFMs (WIP)
+* [Next post: Benchmarking tabular models](../tabular-benchmarks/)
+* [Third post: Ensembling tabular foundation models](../tfm-ensembles/)
 * [TabPFN on GitHub](https://github.com/PriorLabs/TabPFN) and the [TabPFN docs](https://docs.priorlabs.ai/)
 * [TabPFN paper in Nature](https://www.nature.com/articles/s41586-024-08328-6) by Hollmann et al.
 * [TabArena leaderboard](https://tabarena.ai/) comparing tabular models across many datasets
