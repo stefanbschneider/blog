@@ -2,7 +2,7 @@
 aliases:
 - /tabular-foundation-models
 draft: false
-date: '2026-11-27'
+date: '2026-12-04'
 title: "Understanding Tabular Foundation Models"
 description: What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost without any training.
 categories: [tabpfn, python, tabular data, foundation models, machine learning, xgboost]
