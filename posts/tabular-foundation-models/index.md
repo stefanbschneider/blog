@@ -17,7 +17,7 @@ Tabular foundation models (TFMs) like [TabPFN](https://github.com/PriorLabs/TabP
 Over the last months, I looked into TFMs in more detail and found them quite impressive.
 In this blog post, I explain what TFMs are and how they differ from the usual data science workflow.
 I then show how to use TabPFN in just a few lines of Python and compare it against gradient boosting on a simple example.
-In this example, TabPFN reaches the same accuracy with 500 training samples that CatBoost only reaches with around 2,500.
+In this example, TabPFN reaches the same ROC AUC with 500 training samples that CatBoost only reaches with around 2,500.
 
 :::{.callout-note}
 This is the first of three posts. The [second post](../tabular-benchmarks/) looks at how to benchmark tabular models systematically. The [third post](../tfm-ensembles/) studies whether ensembling multiple TFMs can improve predictions further.
@@ -73,7 +73,7 @@ Inside the model, the input table goes through three main steps:
 1. **Row-wise attention:** All features within a row attend to each other. The result is one token per row (sample).
 1. **Cross-row attention:** The training rows attend to each other and the test rows attend to the training rows. Test rows do not attend to each other, so the prediction for one test sample does not depend on the other test samples.
 
-This way, the model can handle tables of different sizes and does not depend on the order of rows or columns.
+This way, the model can handle tables of different sizes, and its predictions do not depend on the order of the rows. To also become robust to the order of the columns and to preprocessing choices, TabPFN averages several forward passes with shuffled columns and different preprocessing (an internal ensemble).
 
 ## A Brief History of Tabular Foundation Models
 
@@ -179,16 +179,17 @@ TabPFN works directly on the raw data.
 
 | Model | ROC AUC | Fit time (s) | Predict time (s) |
 |---|---|---|---|
-| TabPFN | 0.958 ± 0.005 | 0.66 | 7.07 |
-| CatBoost | 0.955 ± 0.004 | 6.59 | 0.007 |
-| LightGBM | 0.954 ± 0.004 | 0.14 | 0.012 |
-| RandomForest | 0.952 ± 0.007 | 0.45 | 0.051 |
-| XGBoost | 0.949 ± 0.004 | 0.18 | 0.012 |
+| TabPFN | 0.958 ± 0.005 | 0.70 | 6.92 |
+| CatBoost | 0.955 ± 0.004 | 7.11 | 0.007 |
+| LightGBM | 0.954 ± 0.004 | 0.15 | 0.013 |
+| RandomForest | 0.952 ± 0.007 | 0.51 | 0.057 |
+| XGBoost | 0.949 ± 0.004 | 0.19 | 0.012 |
 
 All models reach quite similar prediction quality.
 TabPFN has the highest ROC AUC, followed by CatBoost.
 The differences are small and within the standard deviation across folds.
-Still, TabPFN was better than all other models in each of the five folds.
+This standard deviation mostly reflects that some folds are easier than others for all models, though.
+Comparing the models fold by fold, TabPFN was better than all other models in each of the five folds, but often only by a small margin.
 
 The timings show the trade-off of TFMs nicely:
 Fitting TabPFN is fast because `fit()` only stores and preprocesses the data.
@@ -223,8 +224,8 @@ As a rough rule of thumb:
 
 Note that this is changing fast.
 Until recently, TFMs were mainly suitable for small datasets with IID samples.
-Newer versions like TabPFN-3.5 and TabPFN-4 also work well on large and non-IID datasets.
-Hence, it is worth trying TFMs even on datasets where they would have been out of reach a year ago.
+Newer versions like TabPFN-3.5 and TabPFN-4 target large and non-IID datasets as well, although independent benchmarks still show gradient boosting and tuned deep learning models ahead on many such datasets (see my [next post](../tabular-benchmarks/)).
+Still, it is worth trying TFMs even on datasets where they would have been out of reach a year ago.
 
 
 # What's Next?

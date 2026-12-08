@@ -21,7 +21,7 @@ This is the third of three posts. The [first post](../tabular-foundation-models/
 :::{.callout-tip}
 ## Key result
 On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average.
-At equal compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5's own internal ensemble (about 4% vs. 0.4% lower error on small datasets).
+At equal or lower compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5's own internal ensemble (about 4% vs. 0.4% lower error on average on small datasets).
 The gains are modest, vary across datasets, and depend on the second model being strong.
 All code and results are in my [tfm-ensemble repository](https://github.com/stefanbschneider/tfm-ensemble).
 :::
@@ -76,15 +76,15 @@ However, the difference is small and only significant for one family (Kumo), and
 
 When looking at all 153 pairs of TFMs, what really decides whether a pair helps is how strong the added model is.
 Once I account for that, I could not detect any effect of the family.
-All TFMs seem to make quite similar errors, presumably because they are all trained on similar synthetic data.
+All TFMs make quite similar errors (their residuals correlate at about 0.95, only slightly more within a family), presumably because they are all trained on similar synthetic data.
 
 ## Result 3: A second TFM beats more members of the same TFM
 
-![Equal-budget comparison on the 84 small BeyondArena datasets. Each bar compares averaging TabPFN-3.5 (8 members) with another TFM against TabPFN-3.5 with 16 members. The grey bar shows the gain of going from 8 to 16 members.](images/equal_budget.png)
+![Comparison on the 84 small BeyondArena datasets. Each bar compares averaging TabPFN-3.5 (8 members) with another TFM against TabPFN-3.5 with 16 members. The grey bar shows the gain of going from 8 to 16 members.](images/equal_budget.png)
 
 * TabPFN-3.5's internal ensemble is already saturated: going from 8 to 16 members lowers the error by only **0.4%** on average.
-* Averaging 8 TabPFN-3.5 members with **Kumo Tabular, LimiX-2, Seldon, or TabFM** instead lowers the error by **4.0% to 4.5%** compared to 16 TabPFN-3.5 members.
-* Kumo Tabular and Seldon also predict faster than 8 TabPFN-3.5 members, so the pair is not even more expensive.
+* Averaging 8 TabPFN-3.5 members with **Kumo Tabular, LimiX-2, Seldon, or TabFM** instead lowers the error by **4.0% to 4.5%** on average compared to 16 TabPFN-3.5 members (median: 0.5% to 1%).
+* Kumo Tabular and Seldon predict faster than 8 TabPFN-3.5 members, so these pairs cost no more than 16 TabPFN-3.5 members. LimiX-2 and TabFM are 9 to 17 times slower, so they only win at a much higher compute budget.
 * Weak partners (TabSwift, TabDPT) make the average **worse** than TabPFN-3.5 alone.
 
 Details: [Step 3 in the repository](https://github.com/stefanbschneider/tfm-ensemble#step-3-more-members-of-one-tfm-or-a-second-tfm-at-equal-compute).
@@ -98,9 +98,9 @@ BeyondArena does not have one yet, so I built one as well.
 ![Ensembles across BeyondArena models compared to the best single model per task subset (Elo, higher is better).](images/ensemble_by_subset.png)
 
 * Ensembling all 26 models only slightly beats the best single model (Kumo Tabular) on `core2k` (Elo 1433 vs. 1415), and the difference is not significant per dataset.
-* The reason: Some models (gradient-boosted trees, RealMLP, TabM) stop training early based on their validation data, which makes their validation scores too optimistic. Greedy ensemble selection trusts these scores and gives these models too much weight. The TabArena paper observed the same effect.
-* Ensembling only the 18 TFMs reaches the highest overall Elo of 1484. Excluding the five early-stopping models reaches 1477.
-* No ensemble wins everywhere: On large, temporal, and grouped tasks, the ensemble of all models is best by a wide margin. On tiny, small, and IID tasks, the TFM-only ensemble is best.
+* A likely reason: Some models (gradient-boosted trees, RealMLP, TabM) stop training early based on their validation data, which makes their validation scores too optimistic. Greedy ensemble selection trusts these scores and gives these models too much weight. The TabArena paper observed the same effect.
+* Ensembling only the 18 TFMs reaches the highest overall Elo of 1484 and, unlike the ensemble of all models, reduces the error of Kumo Tabular significantly (by 2.6% on average). Excluding the five early-stopping models reaches 1477.
+* No ensemble wins everywhere: On large, temporal, and grouped tasks, the ensemble of all models is clearly best. On small and IID tasks, the TFM-only ensemble is best; on tiny tasks, it only ties the best single model.
 
 Details, including the full leaderboard and the ensemble weights: [Step 4 in the repository](https://github.com/stefanbschneider/tfm-ensemble#step-4-a-cross-model-beyondarena-ensemble).
 
