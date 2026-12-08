@@ -1,8 +1,8 @@
 ---
 aliases:
 - /tabular-benchmarks
-draft: true
-date: '2026-12-04'
+draft: false
+date: '2026-12-05'
 title: "Benchmarking Tabular Models: Why One-Off Comparisons Mislead"
 description: Why comparing tabular models on a few datasets is easy to get wrong, how the TabArena and BeyondArena benchmarks do it properly, and how to benchmark your own model with them.
 categories: [tabular data, foundation models, benchmarking, tabarena, machine learning]

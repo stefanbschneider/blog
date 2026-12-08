@@ -1,10 +1,10 @@
 ---
 aliases:
 - /tfm-ensembles
-draft: true
-date: '2026-12-08'
+draft: false
+date: '2026-12-06'
 title: "Ensembling Tabular Foundation Models"
-description: Does it help to ensemble multiple tabular foundation models? My results on the BeyondArena benchmark, at equal compute and across model families.
+description: Does it help to ensemble multiple tabular foundation models? My results on the BeyondArena benchmark, comparing ensembling within vs. across model families.
 categories: [tabular data, foundation models, ensembling, tabpfn, tabarena, machine learning]
 image: images/equal_budget_summary.png
 ---
