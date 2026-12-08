@@ -8,7 +8,7 @@ image: images/commits-per-week.png
 categories: [ai agents, agentic ai, llm, software engineering, research]
 ---
 
-This summer, Fabian Missbrenner and I took part in the [2nd Travel Planning Challenge with Agentic AI](https://chinatravel-competition.github.io/IJCAI2026/) at IJCAI 2026, one of the major AI research conferences.
+This summer, [Fabian Missbrenner](https://github.com/fabufab) and I took part in the [2nd Travel Planning Challenge with Agentic AI](https://chinatravel-competition.github.io/IJCAI2026/) at IJCAI 2026, one of the major AI research conferences.
 We came 2nd of 33 teams in the first phase and 10th of 14 in the final phase, and we received the competition's *Special Contribution Award*.
 
 The competition itself was fun, but for me, the more interesting part was a side experiment:
