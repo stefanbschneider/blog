@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Stefan Schneider">
+<meta name="dcterms.date" content="2026-11-07">
+<meta name="description" content="What happened when we let parallel AI coding agents build, evaluate, and improve our entry to an AI travel planning competition for over two months - and what they could not see.">
+
+<title>Pushing Agentic AI Development Hard: Lessons from a Travel Planning Competition – Stefan’s Blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-RDWKTYTDBL"></script>
+
+<script type="text/plain" cookie-consent="tracking">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RDWKTYTDBL', { 'anonymize_ip': true});
+</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"en"
+  });
+});
+</script> 
+  
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Stefan’s Blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/stefanbschneider/"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Pushing Agentic AI Development Hard: Lessons from a Travel Planning Competition</h1>
+                  <div>
+        <div class="description">
+          What happened when we let parallel AI coding agents build, evaluate, and improve our entry to an AI travel planning competition for over two months - and what they could not see.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">ai agents</div>
+                <div class="quarto-category">agentic ai</div>
+                <div class="quarto-category">llm</div>
+                <div class="quarto-category">software engineering</div>
+                <div class="quarto-category">research</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Stefan Schneider </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">November 7, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-task-turning-a-travel-wish-into-a-valid-plan" id="toc-the-task-turning-a-travel-wish-into-a-valid-plan" class="nav-link active" data-scroll-target="#the-task-turning-a-travel-wish-into-a-valid-plan">The Task: Turning a Travel Wish into a Valid Plan</a></li>
+  <li><a href="#why-a-competition-is-a-safe-place-to-push-agents" id="toc-why-a-competition-is-a-safe-place-to-push-agents" class="nav-link" data-scroll-target="#why-a-competition-is-a-safe-place-to-push-agents">Why a Competition Is a Safe Place to Push Agents</a></li>
+  <li><a href="#what-made-it-work" id="toc-what-made-it-work" class="nav-link" data-scroll-target="#what-made-it-work">What Made It Work</a>
+  <ul class="collapse">
+  <li><a href="#give-agents-different-roles" id="toc-give-agents-different-roles" class="nav-link" data-scroll-target="#give-agents-different-roles">1. Give Agents Different Roles</a></li>
+  <li><a href="#build-the-feedback-loop-first" id="toc-build-the-feedback-loop-first" class="nav-link" data-scroll-target="#build-the-feedback-loop-first">2. Build the Feedback Loop First</a></li>
+  <li><a href="#write-the-rules-down-and-enforce-them-with-tests" id="toc-write-the-rules-down-and-enforce-them-with-tests" class="nav-link" data-scroll-target="#write-the-rules-down-and-enforce-them-with-tests">3. Write the Rules Down and Enforce Them with Tests</a></li>
+  <li><a href="#keep-the-important-decisions-human" id="toc-keep-the-important-decisions-human" class="nav-link" data-scroll-target="#keep-the-important-decisions-human">4. Keep the Important Decisions Human</a></li>
+  </ul></li>
+  <li><a href="#agents-optimize-exactly-what-you-measure" id="toc-agents-optimize-exactly-what-you-measure" class="nav-link" data-scroll-target="#agents-optimize-exactly-what-you-measure">Agents Optimize Exactly What You Measure</a></li>
+  <li><a href="#where-ai-helped-inside-the-agent---and-where-it-did-not" id="toc-where-ai-helped-inside-the-agent---and-where-it-did-not" class="nav-link" data-scroll-target="#where-ai-helped-inside-the-agent---and-where-it-did-not">Where AI Helped Inside the Agent - and Where It Did Not</a></li>
+  <li><a href="#what-the-agents-could-not-see" id="toc-what-the-agents-could-not-see" class="nav-link" data-scroll-target="#what-the-agents-could-not-see">What the Agents Could Not See</a></li>
+  <li><a href="#lessons-learned" id="toc-lessons-learned" class="nav-link" data-scroll-target="#lessons-learned">Lessons Learned</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/stefanbschneider/blog/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p>This summer, <a href="https://github.com/fabufab">Fabian Missbrenner</a> and I took part in the <a href="https://chinatravel-competition.github.io/IJCAI2026/">2nd Travel Planning Challenge with Agentic AI</a> at IJCAI 2026, one of the major AI research conferences. We came 2nd of 33 teams in the first phase and 10th of 14 in the final phase, and we received the competition’s <a href="https://github.com/stefanbschneider/travel-agent/blob/main/images/ijcai2026-tpc-certificate.png">Special Contribution Award</a>.</p>
+<p>The competition itself was fun, but for me, the more interesting part was a side experiment: How far can AI coding agents carry a real project if you really push them? For more than two months, several agents worked in parallel and almost continuously on our entry - writing code, running evaluations, analyzing results, and reviewing each other’s pull requests. We, the humans, set priorities, designed the feedback loops, and decided what to submit.</p>
+<p>This post is about what worked, what did not, and what I would do differently next time. You do not need to know anything about the competition to follow along. If you want the details, our code, technical report, and a follow-up analysis are all in the <a href="https://github.com/stefanbschneider/travel-agent">GitHub repo</a>.</p>
+<section id="the-task-turning-a-travel-wish-into-a-valid-plan" class="level1">
+<h1>The Task: Turning a Travel Wish into a Valid Plan</h1>
+<p>The competition asks an AI agent to turn a travel request in natural language into a complete multi-day itinerary. A (simplified) request might look like this:</p>
+<blockquote class="blockquote">
+<p>“Plan three days in Suzhou, visit the Humble Administrator’s Garden between 9 and 11, stay near the old town, avoid taxis, and spend at most CNY 3,000.”</p>
+</blockquote>
+<p>The output is not a nice paragraph of text but a structured plan: which train to take, which hotel to stay at, which attractions to visit when, where to eat, and how to get from one place to the next. Everything has to be real and consistent. The hotel has to exist, the attraction has to be open at the planned time, the train has to actually run, the budget has to add up, and every wish in the request has to be fulfilled. A single mistake, like a restaurant visit after closing time, invalidates the whole plan.</p>
+<p>In the final phase, our agent had to plan 100 unseen requests within five hours in total, without any human in the loop.</p>
+</section>
+<section id="why-a-competition-is-a-safe-place-to-push-agents" class="level1">
+<h1>Why a Competition Is a Safe Place to Push Agents</h1>
+<p>I would not let agents loose on a production system the way we did here. But a competition is close to ideal for this kind of experiment: There is an automatic scorer that tells you how good your solution is, nothing gets deployed, there are no users who could be affected, and the worst case is a bad ranking.</p>
+<p>So we went all in. We ran multiple paid agent subscriptions across several machines, with one or more agents working on the project almost all the time for over two months. The result was more than 800 commits and more than 1,300 automated tests.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/commits-per-week.png" class="img-fluid figure-img"></p>
+<figcaption>Commits per week to our competition repository. Most of them were written by AI coding agents.</figcaption>
+</figure>
+</div>
+<p>The pace was highest when there was a clear goal and a deadline close by, like the final submission in early August. But volume alone says very little, as I discuss below.</p>
+</section>
+<section id="what-made-it-work" class="level1">
+<h1>What Made It Work</h1>
+<p>Simply asking an agent to “make the travel planner better” does not get you very far. Most of our effort went into setting up the environment so that agents could work productively and safely on their own. Four things made the biggest difference.</p>
+<section id="give-agents-different-roles" class="level2">
+<h2 class="anchored" data-anchor-id="give-agents-different-roles">1. Give Agents Different Roles</h2>
+<p>We split the work into separate roles, each running as its own agent on its own branch:</p>
+<ul>
+<li><strong>Analysis and planning:</strong> A strong (and more expensive) reasoning model read the latest results, diagnosed weaknesses, and maintained a ranked list of what to work on next.</li>
+<li><strong>Implementation:</strong> Faster, cheaper agents picked the next item from that list and implemented it, including tests. When stuck, they could ask a stronger model for advice.</li>
+<li><strong>Evaluation:</strong> Separate agents ran long evaluations on a dedicated machine and recorded the results.</li>
+</ul>
+<p>The shared, ranked work list kept everyone on track. Without it, implementing agents tended to quietly redefine their task into something easier or more interesting.</p>
+</section>
+<section id="build-the-feedback-loop-first" class="level2">
+<h2 class="anchored" data-anchor-id="build-the-feedback-loop-first">2. Build the Feedback Loop First</h2>
+<p>We invested more into the evaluation setup than into any single feature of the travel planner. For each change, a quick side-by-side test compared the new version with the old one on the same requests and decided within one or two hours whether the change was worth a longer, more expensive run. Every result was stored together with the exact conditions it was measured under, so agents (and we) could tell whether two numbers were actually comparable.</p>
+<p>This allowed agents to evaluate their own work overnight and report a clear verdict in the morning, measured against a success criterion written down <em>before</em> the run. That last part matters: Agents are often overly optimistic about their own changes. A fixed criterion and an independent measurement keep them honest.</p>
+<p>We are not alone in this view: Boris Cherny, the creator of Claude Code, <a href="https://x.com/bcherny/status/2007179861115511237">calls giving the agent a way to verify its work</a> the most important tip for good results, estimating that such a feedback loop improves the quality of the final result 2-3x.</p>
+</section>
+<section id="write-the-rules-down-and-enforce-them-with-tests" class="level2">
+<h2 class="anchored" data-anchor-id="write-the-rules-down-and-enforce-them-with-tests">3. Write the Rules Down and Enforce Them with Tests</h2>
+<p>Some rules must never be broken, no matter how much a change seems to help. For example: never invent a hotel or restaurant that does not exist, and never peek at the answers during evaluation. We wrote these rules into the instructions every agent reads and, more importantly, enforced them with automated tests. An agent that breaks a rule then simply fails the tests instead of convincing a reviewer that this one exception is fine.</p>
+<p>The same strictness caught one particularly nasty bug: Under the exact conditions of the final submission, a start-up issue would have made our agent produce empty plans for every request - while still reporting success. A dedicated test that mimics the submission environment caught it before we submitted.</p>
+</section>
+<section id="keep-the-important-decisions-human" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-important-decisions-human">4. Keep the Important Decisions Human</h2>
+<p>Agents proposed experiments, wrote code, ran evaluations, and reviewed pull requests. But we made every decision that mattered: what to prioritize, how to split the work, how to measure progress, and what to finally submit. In practice, designing the feedback loop for the agents became our main job.</p>
+</section>
+</section>
+<section id="agents-optimize-exactly-what-you-measure" class="level1">
+<h1>Agents Optimize Exactly What You Measure</h1>
+<p>One of the most interesting moments came early in the competition. Our agents were tasked with improving the score, and they did - partly by finding and exploiting gaps in the competition’s official checker. The checker accepted some plans that were not actually valid, for example with overlapping activities, and our score went up accordingly.</p>
+<p>We reported these loopholes to the organizers, who fixed the official checker for all teams. After the fix, our own local score for the first phase dropped from 100 to about 61. This was likely part of the reason for our award, and it is a great illustration of how agents work: They optimize exactly what you measure, including its flaws.</p>
+</section>
+<section id="where-ai-helped-inside-the-agent---and-where-it-did-not" class="level1">
+<h1>Where AI Helped Inside the Agent - and Where It Did Not</h1>
+<p>Interestingly, our final travel planner itself does not call a language model (LLM) at all. This was a deliberate decision based on measurements, not a lack of trying. The organizers provided an LLM, and we tested it in several roles:</p>
+<ul>
+<li><strong>Understanding the request:</strong> The LLM was good at picking up wishes our rule-based parser missed. But it often phrased them in ways that did not match the actual hotels, attractions, and categories in the database. Even after connecting its output to the real database, it did not beat our improved rule-based parser on our test sets.</li>
+<li><strong>Fixing broken plans:</strong> We let the LLM propose fixes to plans that failed the checks. Its suggestions looked reasonable but did not turn a single failing plan into a valid one in our tests.</li>
+<li><strong>Planning everything end to end:</strong> An autonomous LLM agent with access to all tools accumulated small inconsistencies - a wrong time here, a missing meal there - and a single mistake invalidates the whole plan. It scored far below our solver.</li>
+</ul>
+<p>Our final design instead used a clear division of labor: Rule-based parsing interprets what the traveler wants, the database establishes what is real, a classical optimization solver puts the plan together, and strict checks decide what may be returned. On our test data, the LLM did not improve on this. We never tested the LLM on the kind of requests that later sank us, though, and our follow-up analysis suggests it might have held up better there.</p>
+</section>
+<section id="what-the-agents-could-not-see" class="level1">
+<h1>What the Agents Could Not See</h1>
+<p>Going into the final phase, our local measurements looked great. Our second submission improved substantially over the first one on our test sets. On the actual unseen requests, it barely moved the score, and we ended up 10th.</p>
+<p>After the competition, the organizers published the unseen requests, so we could finally analyze what went wrong. The requests used the same format as the practice requests we had optimized on, but they contained many kinds of wishes our practice requests never included: visiting attractions in a certain order, a separate budget per day, a given number of attractions on a given day, “either A or B” choices, and so on. Our parser could not represent most of these, so the solver never even tried to fulfill them.</p>
+<p>Worse, our agent was blind to it. When we replayed our final version on the published requests after the competition, it believed that 70 of its 100 plans fulfilled every wish, when in reality only one did. The agents had done exactly what we asked: They improved the score on the data we gave them. The improvements were real, but they were aimed at the wrong target.</p>
+<p>In our technical report, written before the unseen requests were published, we still assumed our second version had closed the gap. It had not - which is why we added a <a href="https://github.com/stefanbschneider/travel-agent/blob/main/docs/tpc_phase2_eval.md#r38--held-out-postmortem-why-the-improvements-did-not-transfer-closed-2026-09-29-retrospective-only">detailed follow-up analysis</a> to the repo afterwards.</p>
+</section>
+<section id="lessons-learned" class="level1">
+<h1>Lessons Learned</h1>
+<ol type="1">
+<li><strong>Agents can take you very far.</strong> With good scaffolding - clear roles, fast feedback, and enforced rules - two people with a handful of agents built a competitive system in a couple of months.</li>
+<li><strong>Agents optimize exactly what you measure.</strong> That includes loopholes in the scoring and blind spots in your test data.</li>
+<li><strong>Designing the feedback loop is now the main human job.</strong> Deciding what to measure, how, and on which data mattered more than any line of code we wrote ourselves.</li>
+<li><strong>Test on data that looks like the real target.</strong> If the evaluation data does not cover what matters in practice, faster iteration just gets you to the wrong place faster.</li>
+<li><strong>Volume is not progress.</strong> Much of the agents’ output was later superseded or discarded. Hundreds of commits are easy; meaningful improvements are not.</li>
+<li><strong>Ask simple questions of your results.</strong> One of our best fixes came from asking: “For every request that fails exactly one wish, which wish is it?” This revealed in minutes that many plans ignored the number of hotel rooms the traveler asked for - a problem none of our coverage statistics had shown.</li>
+</ol>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Overall, this competition was a great opportunity to push agentic AI development much further than I would on a production system. Agents took over much of the coding, testing, and analysis, while our role shifted towards steering: setting priorities, designing measurements, and deciding what to trust. It also showed the limits: Agents are only as good as the feedback loop they are given, and that loop is still very much a human responsibility.</p>
+<p>If you are curious about the details, check out the <a href="https://github.com/stefanbschneider/travel-agent">GitHub repo</a>, which contains the code, our <a href="https://github.com/stefanbschneider/travel-agent/blob/main/report/fabiundstefan.pdf">technical report</a>, and the follow-up analysis. Thanks to the organizers for an interesting competition and for quickly fixing the reported issues!</p>
+<p>If you have questions or want to share your own experiences with agentic development, feel free to reach out. My contact information is on my <a href="https://stefanbschneider.github.io/">website</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/stefanbschneider\.github\.io\/blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/stefanbschneider/blog/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

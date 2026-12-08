@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.3.450">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Stefan’s Blog - What I Learned or Want to Learn</title>
+<title>What I Learned or Want to Learn – Stefan’s Blog</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,22 +40,30 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -58,6 +72,7 @@ ul.task-list li input[type="checkbox"] {
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
@@ -85,12 +100,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-RDWKTYTDBL"></script>
 
@@ -106,54 +115,83 @@ gtag('config', 'G-RDWKTYTDBL', { 'anonymize_ip': true});
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
-  "consent_type":"implied",
+  "consent_type":"express",
   "palette":"light",
   "language":"en",
-  "page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],
+  "page_load_consent_levels":["strictly-necessary"],
   "notice_banner_reject_button_hide":false,
   "preferences_center_close_button_hide":false,
   "website_name":""
+  ,
+"language":"en"
   });
 });
 </script> 
   
 
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container">
+      <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Stefan’s Blog</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./about.html" rel="" target="">
- <span class="menu-text">About</span></a>
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/stefanbschneider/" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/stefanbschneider/"> <i class="bi bi-github" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-          </div> <!-- /navcollapse -->
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -166,7 +204,7 @@ cookieconsent.run({
   </div>
     
   
-  <div class="quarto-title-meta">
+  <div class="quarto-title-meta column-page-left">
 
       
     
@@ -179,9 +217,10 @@ cookieconsent.run({
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(19)</span></div><div class="category" data-category="HuggingFace">HuggingFace <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Vast.ai">Vast.ai <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ai agents">ai agents <span class="quarto-category-count">(1)</span></div><div class="category" data-category="attention">attention <span class="quarto-category-count">(2)</span></div><div class="category" data-category="blogging">blogging <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bootstrap">bootstrap <span class="quarto-category-count">(1)</span></div><div class="category" data-category="copilot">copilot <span class="quarto-category-count">(1)</span></div><div class="category" data-category="database">database <span class="quarto-category-count">(1)</span></div><div class="category" data-category="deployment">deployment <span class="quarto-category-count">(5)</span></div><div class="category" data-category="django">django <span class="quarto-category-count">(5)</span></div><div class="category" data-category="fastmcp">fastmcp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="github">github <span class="quarto-category-count">(3)</span></div><div class="category" data-category="google analytics">google analytics <span class="quarto-category-count">(2)</span></div><div class="category" data-category="leadership">leadership <span class="quarto-category-count">(1)</span></div><div class="category" data-category="llm">llm <span class="quarto-category-count">(2)</span></div><div class="category" data-category="machine learning">machine learning <span class="quarto-category-count">(9)</span></div><div class="category" data-category="mcp">mcp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="python">python <span class="quarto-category-count">(9)</span></div><div class="category" data-category="pytorch">pytorch <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ray">ray <span class="quarto-category-count">(3)</span></div><div class="category" data-category="reinforcement learning">reinforcement learning <span class="quarto-category-count">(3)</span></div><div class="category" data-category="research">research <span class="quarto-category-count">(3)</span></div><div class="category" data-category="tensorflow">tensorflow <span class="quarto-category-count">(2)</span></div><div class="category" data-category="tools">tools <span class="quarto-category-count">(1)</span></div><div class="category" data-category="transformer">transformer <span class="quarto-category-count">(4)</span></div><div class="category" data-category="vscode">vscode <span class="quarto-category-count">(1)</span></div><div class="category" data-category="wireless">wireless <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(20)</span></div><div class="category" data-category="YWdlbnRpYyUyMGFp">agentic ai <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YWklMjBhZ2VudHM=">ai agents <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YXR0ZW50aW9u">attention <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YmxvZ2dpbmc=">blogging <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Ym9vdHN0cmFw">bootstrap <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29waWxvdA==">copilot <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YWJhc2U=">database <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGVwbG95bWVudA==">deployment <span class="quarto-category-count">(5)</span></div><div class="category" data-category="ZGphbmdv">django <span class="quarto-category-count">(5)</span></div><div class="category" data-category="ZmFzdG1jcA==">fastmcp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2l0aHVi">github <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Z29vZ2xlJTIwYW5hbHl0aWNz">google analytics <span class="quarto-category-count">(2)</span></div><div class="category" data-category="SHVnZ2luZ0ZhY2U=">HuggingFace <span class="quarto-category-count">(3)</span></div><div class="category" data-category="bGVhZGVyc2hpcA==">leadership <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGxt">llm <span class="quarto-category-count">(3)</span></div><div class="category" data-category="bWFjaGluZSUyMGxlYXJuaW5n">machine learning <span class="quarto-category-count">(9)</span></div><div class="category" data-category="bWNw">mcp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(9)</span></div><div class="category" data-category="cHl0b3JjaA==">pytorch <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cmF5">ray <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cmVpbmZvcmNlbWVudCUyMGxlYXJuaW5n">reinforcement learning <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cmVzZWFyY2g=">research <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c29mdHdhcmUlMjBlbmdpbmVlcmluZw==">software engineering <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGVuc29yZmxvdw==">tensorflow <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dG9vbHM=">tools <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHJhbnNmb3JtZXI=">transformer <span class="quarto-category-count">(4)</span></div><div class="category" data-category="VmFzdC5haQ==">Vast.ai <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dnNjb2Rl">vscode <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d2lyZWxlc3M=">wireless <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
+
 
 
 
@@ -192,53 +231,83 @@ cookieconsent.run({
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="fastmcp,python,mcp,github,vscode,copilot,machine learning,ai agents" data-listing-date-sort="1775944800000" data-listing-file-modified-sort="1776021775508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5">
-<div class="thumbnail">
-<p><a href="./posts/fastmcp/index.html"> <img src="./posts/fastmcp/images/fastmcp-logo.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="0" data-categories="YWklMjBhZ2VudHMlMkNhZ2VudGljJTIwYWklMkNsbG0lMkNzb2Z0d2FyZSUyMGVuZ2luZWVyaW5nJTJDcmVzZWFyY2g=" data-listing-date-sort="1794006000000" data-listing-file-modified-sort="1796759276572" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1911">
+<div class="thumbnail"><a href="./posts/agentic-travel-planning/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/agentic-travel-planning/images/commits-per-week.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/fastmcp/index.html">
 <h3 class="no-anchor listing-title">
-Building and Using Your Own MCP with FastMCP
+<a href="./posts/agentic-travel-planning/index.html" class="no-external-icon">Pushing Agentic AI Development Hard: Lessons from a Travel Planning Competition</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWklMjBhZ2VudHM='); return false;">ai agents</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWdlbnRpYyUyMGFp'); return false;">agentic ai</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c29mdHdhcmUlMjBlbmdpbmVlcmluZw=='); return false;">software engineering</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVzZWFyY2g='); return false;">research</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('fastmcp'); return false;">
-fastmcp
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('mcp'); return false;">
-mcp
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('github'); return false;">
-github
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('vscode'); return false;">
-vscode
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('copilot'); return false;">
-copilot
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('ai agents'); return false;">
-ai agents
-</div>
-</div>
-<a href="./posts/fastmcp/index.html">
 <div class="listing-description">
-<p>Quickly building a custom MCP server (remote knowledge base) with FastMCP and using it within VSCode and Copilot.</p>
-</div>
+<a href="./posts/agentic-travel-planning/index.html" class="no-external-icon">
+<p>What happened when we let parallel AI coding agents build, evaluate, and improve our entry to an AI travel planning competition for over two months - and what they could not see.</p>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/fastmcp/index.html">
+<a href="./posts/agentic-travel-planning/index.html" class="no-external-icon">
+<div class="listing-date">
+Nov 7, 2026
+</div>
+<div class="listing-author">
+Stefan Schneider
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="ZmFzdG1jcCUyQ3B5dGhvbiUyQ21jcCUyQ2dpdGh1YiUyQ3ZzY29kZSUyQ2NvcGlsb3QlMkNtYWNoaW5lJTIwbGVhcm5pbmclMkNhaSUyMGFnZW50cw==" data-listing-date-sort="1775944800000" data-listing-file-modified-sort="1776021775508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="818">
+<div class="thumbnail"><a href="./posts/fastmcp/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/fastmcp/images/fastmcp-logo.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/fastmcp/index.html" class="no-external-icon">Building and Using Your Own MCP with FastMCP</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZmFzdG1jcA=='); return false;">fastmcp</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWNw'); return false;">mcp</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2l0aHVi'); return false;">github</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dnNjb2Rl'); return false;">vscode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Y29waWxvdA=='); return false;">copilot</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWklMjBhZ2VudHM='); return false;">ai agents</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/fastmcp/index.html" class="no-external-icon">
+<p>Quickly building a custom MCP server (remote knowledge base) with FastMCP and using it within VSCode and Copilot.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/fastmcp/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 12, 2026
 </div>
@@ -248,44 +317,37 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="transformer,llm,machine learning,HuggingFace,Vast.ai" data-listing-date-sort="1739055600000" data-listing-file-modified-sort="1739224833436" data-listing-date-modified-sort="1739142000000" data-listing-reading-time-sort="9">
-<div class="thumbnail">
-<p><a href="./posts/llm-fine-tuning/index.html"> <img src="./posts/llm-fine-tuning/images/fine-tuning.jpg" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="2" data-categories="dHJhbnNmb3JtZXIlMkNsbG0lMkNtYWNoaW5lJTIwbGVhcm5pbmclMkNIdWdnaW5nRmFjZSUyQ1Zhc3QuYWk=" data-listing-date-sort="1739055600000" data-listing-file-modified-sort="1739224833436" data-listing-date-modified-sort="1739142000000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1758">
+<div class="thumbnail"><a href="./posts/llm-fine-tuning/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/llm-fine-tuning/images/fine-tuning.jpg" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/llm-fine-tuning/index.html">
 <h3 class="no-anchor listing-title">
-Fine-Tuning a Pre-Trained LLM
+<a href="./posts/llm-fine-tuning/index.html" class="no-external-icon">Fine-Tuning a Pre-Trained LLM</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHJhbnNmb3JtZXI='); return false;">transformer</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SHVnZ2luZ0ZhY2U='); return false;">HuggingFace</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VmFzdC5haQ=='); return false;">Vast.ai</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('transformer'); return false;">
-transformer
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('llm'); return false;">
-llm
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('HuggingFace'); return false;">
-HuggingFace
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('Vast.ai'); return false;">
-Vast.ai
-</div>
-</div>
-<a href="./posts/llm-fine-tuning/index.html">
 <div class="listing-description">
+<a href="./posts/llm-fine-tuning/index.html" class="no-external-icon">
 <p>Fine-tuning a pre-trained language model on a custom dataset for long-form question answering using HuggingFace.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/llm-fine-tuning/index.html">
+<a href="./posts/llm-fine-tuning/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 9, 2025
 </div>
@@ -295,41 +357,35 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="transformer,llm,machine learning,HuggingFace" data-listing-date-sort="1736550000000" data-listing-file-modified-sort="1739191150411" data-listing-date-modified-sort="1736550000000" data-listing-reading-time-sort="5">
-<div class="thumbnail">
-<p><a href="./posts/generative-qa/index.html"> <img src="./posts/generative-qa/images/hf-logo-with-title.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="3" data-categories="dHJhbnNmb3JtZXIlMkNsbG0lMkNtYWNoaW5lJTIwbGVhcm5pbmclMkNIdWdnaW5nRmFjZQ==" data-listing-date-sort="1736550000000" data-listing-file-modified-sort="1739191150411" data-listing-date-modified-sort="1736550000000" data-listing-reading-time-sort="5" data-listing-word-count-sort="946">
+<div class="thumbnail"><a href="./posts/generative-qa/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/generative-qa/images/hf-logo-with-title.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/generative-qa/index.html">
 <h3 class="no-anchor listing-title">
-Generative Document Question Answering with HuggingFace
+<a href="./posts/generative-qa/index.html" class="no-external-icon">Generative Document Question Answering with HuggingFace</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHJhbnNmb3JtZXI='); return false;">transformer</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SHVnZ2luZ0ZhY2U='); return false;">HuggingFace</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('transformer'); return false;">
-transformer
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('llm'); return false;">
-llm
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('HuggingFace'); return false;">
-HuggingFace
-</div>
-</div>
-<a href="./posts/generative-qa/index.html">
 <div class="listing-description">
+<a href="./posts/generative-qa/index.html" class="no-external-icon">
 <p>Generating answers about a given document/article using pre-trained models on HuggingFace.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/generative-qa/index.html">
+<a href="./posts/generative-qa/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 11, 2025
 </div>
@@ -339,41 +395,35 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="transformer,machine learning,deployment,HuggingFace" data-listing-date-sort="1707433200000" data-listing-file-modified-sort="1737109351843" data-listing-date-modified-sort="1735945200000" data-listing-reading-time-sort="3">
-<div class="thumbnail">
-<p><a href="./posts/question-answering-huggingface/index.html"> <img src="./posts/question-answering-huggingface/images/gradio.webp" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="4" data-categories="dHJhbnNmb3JtZXIlMkNtYWNoaW5lJTIwbGVhcm5pbmclMkNkZXBsb3ltZW50JTJDSHVnZ2luZ0ZhY2U=" data-listing-date-sort="1707433200000" data-listing-file-modified-sort="1737109351843" data-listing-date-modified-sort="1735945200000" data-listing-reading-time-sort="3" data-listing-word-count-sort="445">
+<div class="thumbnail"><a href="./posts/question-answering-huggingface/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/question-answering-huggingface/images/gradio.webp" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/question-answering-huggingface/index.html">
 <h3 class="no-anchor listing-title">
-Building a Simple Q&amp;A App with HuggingFace and Gradio
+<a href="./posts/question-answering-huggingface/index.html" class="no-external-icon">Building a Simple Q&amp;A App with HuggingFace and Gradio</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHJhbnNmb3JtZXI='); return false;">transformer</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SHVnZ2luZ0ZhY2U='); return false;">HuggingFace</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('transformer'); return false;">
-transformer
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('deployment'); return false;">
-deployment
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('HuggingFace'); return false;">
-HuggingFace
-</div>
-</div>
-<a href="./posts/question-answering-huggingface/index.html">
 <div class="listing-description">
+<a href="./posts/question-answering-huggingface/index.html" class="no-external-icon">
 <p>Using pre-trained LLMs with HuggingFace and Gradio to build and deploy a simple question answering app in few lines of Python code.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/question-answering-huggingface/index.html">
+<a href="./posts/question-answering-huggingface/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 9, 2024
 </div>
@@ -383,41 +433,35 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="research,transformer,attention,machine learning" data-listing-date-sort="1701126000000" data-listing-file-modified-sort="1702227968497" data-listing-date-modified-sort="1702162800000" data-listing-reading-time-sort="9">
-<div class="thumbnail">
-<p><a href="./posts/understanding-transformers-attention/index.html"> <img src="./posts/understanding-transformers-attention/images/architecture.webp" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="5" data-categories="cmVzZWFyY2glMkN0cmFuc2Zvcm1lciUyQ2F0dGVudGlvbiUyQ21hY2hpbmUlMjBsZWFybmluZw==" data-listing-date-sort="1701126000000" data-listing-file-modified-sort="1702227968497" data-listing-date-modified-sort="1702162800000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1664">
+<div class="thumbnail"><a href="./posts/understanding-transformers-attention/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/understanding-transformers-attention/images/architecture.webp" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/understanding-transformers-attention/index.html">
 <h3 class="no-anchor listing-title">
-Understanding Transformers and Attention
+<a href="./posts/understanding-transformers-attention/index.html" class="no-external-icon">Understanding Transformers and Attention</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVzZWFyY2g='); return false;">research</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHJhbnNmb3JtZXI='); return false;">transformer</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YXR0ZW50aW9u'); return false;">attention</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('research'); return false;">
-research
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('transformer'); return false;">
-transformer
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('attention'); return false;">
-attention
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-</div>
-<a href="./posts/understanding-transformers-attention/index.html">
 <div class="listing-description">
+<a href="./posts/understanding-transformers-attention/index.html" class="no-external-icon">
 <p>My notes for understanding the attention mechanism and transformer architecture used by GPT-4, BERT, and other LLMs.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/understanding-transformers-attention/index.html">
+<a href="./posts/understanding-transformers-attention/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 28, 2023
 </div>
@@ -427,32 +471,29 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="google analytics" data-listing-date-sort="1642287600000" data-listing-file-modified-sort="1702220325053" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6">
-<div class="thumbnail">
-<p><a href="./posts/google-analytics-track-links/index.html"> <img src="./posts/google-analytics-track-links/images/google-analytics-smaller.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="6" data-categories="Z29vZ2xlJTIwYW5hbHl0aWNz" data-listing-date-sort="1642287600000" data-listing-file-modified-sort="1702220325053" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1006">
+<div class="thumbnail"><a href="./posts/google-analytics-track-links/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/google-analytics-track-links/images/google-analytics-smaller.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/google-analytics-track-links/index.html">
 <h3 class="no-anchor listing-title">
-Tracking Link Clicks With Google Analytics
+<a href="./posts/google-analytics-track-links/index.html" class="no-external-icon">Tracking Link Clicks With Google Analytics</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z29vZ2xlJTIwYW5hbHl0aWNz'); return false;">google analytics</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('google analytics'); return false;">
-google analytics
-</div>
-</div>
-<a href="./posts/google-analytics-track-links/index.html">
 <div class="listing-description">
+<a href="./posts/google-analytics-track-links/index.html" class="no-external-icon">
 <p>Monitor clicks to specific links on your website (outgoing, affiliate, ads, etc.) using Google Analytics GA4.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/google-analytics-track-links/index.html">
+<a href="./posts/google-analytics-track-links/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 16, 2022
 </div>
@@ -462,47 +503,39 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="python,ray,tensorflow,machine learning,reinforcement learning,attention" data-listing-date-sort="1638140400000" data-listing-file-modified-sort="1702226181604" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7">
-<div class="thumbnail">
-<p><a href="./posts/partial-observability/index.html"> <img src="./posts/partial-observability/images/cartpole.jpg" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="7" data-categories="cHl0aG9uJTJDcmF5JTJDdGVuc29yZmxvdyUyQ21hY2hpbmUlMjBsZWFybmluZyUyQ3JlaW5mb3JjZW1lbnQlMjBsZWFybmluZyUyQ2F0dGVudGlvbg==" data-listing-date-sort="1638140400000" data-listing-file-modified-sort="1702226181604" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1236">
+<div class="thumbnail"><a href="./posts/partial-observability/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/partial-observability/images/cartpole.jpg" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/partial-observability/index.html">
 <h3 class="no-anchor listing-title">
-Dealing with Partial Observability In Reinforcement Learning
+<a href="./posts/partial-observability/index.html" class="no-external-icon">Dealing with Partial Observability In Reinforcement Learning</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmF5'); return false;">ray</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGVuc29yZmxvdw=='); return false;">tensorflow</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVpbmZvcmNlbWVudCUyMGxlYXJuaW5n'); return false;">reinforcement learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YXR0ZW50aW9u'); return false;">attention</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('ray'); return false;">
-ray
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('tensorflow'); return false;">
-tensorflow
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('reinforcement learning'); return false;">
-reinforcement learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('attention'); return false;">
-attention
-</div>
-</div>
-<a href="./posts/partial-observability/index.html">
 <div class="listing-description">
+<a href="./posts/partial-observability/index.html" class="no-external-icon">
 <p>Using RLlib, frame stacking, and self-attention to master environments with partial observations.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/partial-observability/index.html">
+<a href="./posts/partial-observability/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 29, 2021
 </div>
@@ -512,35 +545,31 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="tools,research" data-listing-date-sort="1635807600000" data-listing-file-modified-sort="1702226012540" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2">
-<div class="thumbnail">
-<p><a href="./posts/descript/index.html"> <img src="./posts/descript/images/descript.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="8" data-categories="dG9vbHMlMkNyZXNlYXJjaA==" data-listing-date-sort="1635807600000" data-listing-file-modified-sort="1702226012540" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="317">
+<div class="thumbnail"><a href="./posts/descript/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/descript/images/descript.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/descript/index.html">
 <h3 class="no-anchor listing-title">
-Easily editing videos with Descript
+<a href="./posts/descript/index.html" class="no-external-icon">Easily editing videos with Descript</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('dG9vbHM='); return false;">tools</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVzZWFyY2g='); return false;">research</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('tools'); return false;">
-tools
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('research'); return false;">
-research
-</div>
-</div>
-<a href="./posts/descript/index.html">
 <div class="listing-description">
+<a href="./posts/descript/index.html" class="no-external-icon">
 <p>Automatically removing “uhms” and editing videos with text-to-speech.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/descript/index.html">
+<a href="./posts/descript/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 2, 2021
 </div>
@@ -550,47 +579,39 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="research,wireless,reinforcement learning,ray,python,tensorflow" data-listing-date-sort="1619906400000" data-listing-file-modified-sort="1776018063471" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7">
-<div class="thumbnail">
-<p><a href="./posts/deepcomp/index.html"> <img src="./posts/deepcomp/images/5g-tower.jpg" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="9" data-categories="cmVzZWFyY2glMkN3aXJlbGVzcyUyQ3JlaW5mb3JjZW1lbnQlMjBsZWFybmluZyUyQ3JheSUyQ3B5dGhvbiUyQ3RlbnNvcmZsb3c=" data-listing-date-sort="1619906400000" data-listing-file-modified-sort="1776018063471" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1209">
+<div class="thumbnail"><a href="./posts/deepcomp/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/deepcomp/images/5g-tower.jpg" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/deepcomp/index.html">
 <h3 class="no-anchor listing-title">
-Cell Selection with Deep Reinforcement Learning
+<a href="./posts/deepcomp/index.html" class="no-external-icon">Cell Selection with Deep Reinforcement Learning</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVzZWFyY2g='); return false;">research</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('d2lyZWxlc3M='); return false;">wireless</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVpbmZvcmNlbWVudCUyMGxlYXJuaW5n'); return false;">reinforcement learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmF5'); return false;">ray</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGVuc29yZmxvdw=='); return false;">tensorflow</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('research'); return false;">
-research
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('wireless'); return false;">
-wireless
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('reinforcement learning'); return false;">
-reinforcement learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('ray'); return false;">
-ray
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('tensorflow'); return false;">
-tensorflow
-</div>
-</div>
-<a href="./posts/deepcomp/index.html">
 <div class="listing-description">
+<a href="./posts/deepcomp/index.html" class="no-external-icon">
 <p>Self-adaptive and self-learning multi-cell selection for 5G and beyond with deep reinforcement learning.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/deepcomp/index.html">
+<a href="./posts/deepcomp/index.html" class="no-external-icon">
 <div class="listing-date">
 May 2, 2021
 </div>
@@ -600,44 +621,37 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="python,machine learning,pytorch,django,deployment" data-listing-date-sort="1618092000000" data-listing-file-modified-sort="1702225577055" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12">
-<div class="thumbnail">
-<p><a href="./posts/pytorch-django/index.html"> <img src="./posts/pytorch-django/images/densenet.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="10" data-categories="cHl0aG9uJTJDbWFjaGluZSUyMGxlYXJuaW5nJTJDcHl0b3JjaCUyQ2RqYW5nbyUyQ2RlcGxveW1lbnQ=" data-listing-date-sort="1618092000000" data-listing-file-modified-sort="1702225577055" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2344">
+<div class="thumbnail"><a href="./posts/pytorch-django/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/pytorch-django/images/densenet.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/pytorch-django/index.html">
 <h3 class="no-anchor listing-title">
-Using PyTorch Inside a Django App
+<a href="./posts/pytorch-django/index.html" class="no-external-icon">Using PyTorch Inside a Django App</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0b3JjaA=='); return false;">pytorch</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGphbmdv'); return false;">django</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('pytorch'); return false;">
-pytorch
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('django'); return false;">
-django
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('deployment'); return false;">
-deployment
-</div>
-</div>
-<a href="./posts/pytorch-django/index.html">
 <div class="listing-description">
+<a href="./posts/pytorch-django/index.html" class="no-external-icon">
 <p>Building a simple image classification web app using Django and a pretrained PyTorch DenseNet model.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/pytorch-django/index.html">
+<a href="./posts/pytorch-django/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 11, 2021
 </div>
@@ -647,44 +661,37 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="python,ray,machine learning,reinforcement learning,deployment" data-listing-date-sort="1613343600000" data-listing-file-modified-sort="1702226062008" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8">
-<div class="thumbnail">
-<p><a href="./posts/rllib-private-cluster/index.html"> <img src="./posts/rllib-private-cluster/images/ray.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="11" data-categories="cHl0aG9uJTJDcmF5JTJDbWFjaGluZSUyMGxlYXJuaW5nJTJDcmVpbmZvcmNlbWVudCUyMGxlYXJuaW5nJTJDZGVwbG95bWVudA==" data-listing-date-sort="1613343600000" data-listing-file-modified-sort="1702226062008" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1566">
+<div class="thumbnail"><a href="./posts/rllib-private-cluster/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/rllib-private-cluster/images/ray.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/rllib-private-cluster/index.html">
 <h3 class="no-anchor listing-title">
-Scaling Deep Reinforcement Learning to a Private Cluster
+<a href="./posts/rllib-private-cluster/index.html" class="no-external-icon">Scaling Deep Reinforcement Learning to a Private Cluster</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmF5'); return false;">ray</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVpbmZvcmNlbWVudCUyMGxlYXJuaW5n'); return false;">reinforcement learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('ray'); return false;">
-ray
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('reinforcement learning'); return false;">
-reinforcement learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('deployment'); return false;">
-deployment
-</div>
-</div>
-<a href="./posts/rllib-private-cluster/index.html">
 <div class="listing-description">
+<a href="./posts/rllib-private-cluster/index.html" class="no-external-icon">
 <p>Using Ray RLlib to train a deep reinforcement learning agent (PPO) in a custom environment on a private cluster.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/rllib-private-cluster/index.html">
+<a href="./posts/rllib-private-cluster/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 15, 2021
 </div>
@@ -694,38 +701,33 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="python,django,bootstrap" data-listing-date-sort="1612306800000" data-listing-file-modified-sort="1702219077667" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6">
-<div class="thumbnail">
-<p><a href="./posts/django-bootstrap/index.html"> <img src="./posts/django-bootstrap/images/bootstrap.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="12" data-categories="cHl0aG9uJTJDZGphbmdvJTJDYm9vdHN0cmFw" data-listing-date-sort="1612306800000" data-listing-file-modified-sort="1702219077667" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1072">
+<div class="thumbnail"><a href="./posts/django-bootstrap/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/django-bootstrap/images/bootstrap.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/django-bootstrap/index.html">
 <h3 class="no-anchor listing-title">
-Using Bootstrap to Style a Django App
+<a href="./posts/django-bootstrap/index.html" class="no-external-icon">Using Bootstrap to Style a Django App</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGphbmdv'); return false;">django</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ym9vdHN0cmFw'); return false;">bootstrap</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('django'); return false;">
-django
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('bootstrap'); return false;">
-bootstrap
-</div>
-</div>
-<a href="./posts/django-bootstrap/index.html">
 <div class="listing-description">
+<a href="./posts/django-bootstrap/index.html" class="no-external-icon">
 <p>Using the crispy tag and Bootstrap 5 for nicer styling of Django apps.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/django-bootstrap/index.html">
+<a href="./posts/django-bootstrap/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 3, 2021
 </div>
@@ -735,32 +737,29 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="leadership" data-listing-date-sort="1612047600000" data-listing-file-modified-sort="1702225951686" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8">
-<div class="thumbnail">
-<p><a href="./posts/my-first-project/index.html"> <img src="./posts/my-first-project/images/realvnf-horizontal.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="13" data-categories="bGVhZGVyc2hpcA==" data-listing-date-sort="1612047600000" data-listing-file-modified-sort="1702225951686" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1427">
+<div class="thumbnail"><a href="./posts/my-first-project/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/my-first-project/images/realvnf-horizontal.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/my-first-project/index.html">
 <h3 class="no-anchor listing-title">
-Lessons Learned from Leading My First Project
+<a href="./posts/my-first-project/index.html" class="no-external-icon">Lessons Learned from Leading My First Project</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZGVyc2hpcA=='); return false;">leadership</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('leadership'); return false;">
-leadership
-</div>
-</div>
-<a href="./posts/my-first-project/index.html">
 <div class="listing-description">
+<a href="./posts/my-first-project/index.html" class="no-external-icon">
 <p>Seven lessons learned from leading my first project, RealVNF.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/my-first-project/index.html">
+<a href="./posts/my-first-project/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 31, 2021
 </div>
@@ -770,41 +769,35 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="django,deployment,database,github" data-listing-date-sort="1611874800000" data-listing-file-modified-sort="1702226023306" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5">
-<div class="thumbnail">
-<p><a href="./posts/django-db/index.html"> <img src="./posts/django-db/images/PostgreSQL.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="14" data-categories="ZGphbmdvJTJDZGVwbG95bWVudCUyQ2RhdGFiYXNlJTJDZ2l0aHVi" data-listing-date-sort="1611874800000" data-listing-file-modified-sort="1702226023306" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="804">
+<div class="thumbnail"><a href="./posts/django-db/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/django-db/images/PostgreSQL.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/django-db/index.html">
 <h3 class="no-anchor listing-title">
-Adding a Database to a Django App
+<a href="./posts/django-db/index.html" class="no-external-icon">Adding a Database to a Django App</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGphbmdv'); return false;">django</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGF0YWJhc2U='); return false;">database</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2l0aHVi'); return false;">github</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('django'); return false;">
-django
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('deployment'); return false;">
-deployment
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('database'); return false;">
-database
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('github'); return false;">
-github
-</div>
-</div>
-<a href="./posts/django-db/index.html">
 <div class="listing-description">
+<a href="./posts/django-db/index.html" class="no-external-icon">
 <p>Persistent storage using a SQL-based database for Django (development and deployment on Heroku).</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/django-db/index.html">
+<a href="./posts/django-db/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 29, 2021
 </div>
@@ -814,38 +807,33 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="python,django,google analytics" data-listing-date-sort="1611183600000" data-listing-file-modified-sort="1703139681446" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4">
-<div class="thumbnail">
-<p><a href="./posts/django-google-analytics/index.html"> <img src="./posts/django-google-analytics/images/google-analytics-smaller.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="15" data-categories="cHl0aG9uJTJDZGphbmdvJTJDZ29vZ2xlJTIwYW5hbHl0aWNz" data-listing-date-sort="1611183600000" data-listing-file-modified-sort="1703139681446" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="618">
+<div class="thumbnail"><a href="./posts/django-google-analytics/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/django-google-analytics/images/google-analytics-smaller.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/django-google-analytics/index.html">
 <h3 class="no-anchor listing-title">
-Adding Google Analytics to a Django App
+<a href="./posts/django-google-analytics/index.html" class="no-external-icon">Adding Google Analytics to a Django App</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGphbmdv'); return false;">django</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z29vZ2xlJTIwYW5hbHl0aWNz'); return false;">google analytics</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('django'); return false;">
-django
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('google analytics'); return false;">
-google analytics
-</div>
-</div>
-<a href="./posts/django-google-analytics/index.html">
 <div class="listing-description">
+<a href="./posts/django-google-analytics/index.html" class="no-external-icon">
 <p>Using the new Google Analytics GA4 for monitoring and analyzing user traffic on a Django app.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/django-google-analytics/index.html">
+<a href="./posts/django-google-analytics/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 21, 2021
 </div>
@@ -855,41 +843,35 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="python,django,deployment,github" data-listing-date-sort="1611010800000" data-listing-file-modified-sort="1703139693257" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4">
-<div class="thumbnail">
-<p><a href="./posts/django-heroku/index.html"> <img src="./posts/django-heroku/images/heroku-logotype-horizontal-purple.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="16" data-categories="cHl0aG9uJTJDZGphbmdvJTJDZGVwbG95bWVudCUyQ2dpdGh1Yg==" data-listing-date-sort="1611010800000" data-listing-file-modified-sort="1703139693257" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="703">
+<div class="thumbnail"><a href="./posts/django-heroku/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/django-heroku/images/heroku-logotype-horizontal-purple.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/django-heroku/index.html">
 <h3 class="no-anchor listing-title">
-Building a Django App and Deploying It on Heroku
+<a href="./posts/django-heroku/index.html" class="no-external-icon">Building a Django App and Deploying It on Heroku</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGphbmdv'); return false;">django</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGVwbG95bWVudA=='); return false;">deployment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2l0aHVi'); return false;">github</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('django'); return false;">
-django
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('deployment'); return false;">
-deployment
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('github'); return false;">
-github
-</div>
-</div>
-<a href="./posts/django-heroku/index.html">
 <div class="listing-description">
+<a href="./posts/django-heroku/index.html" class="no-external-icon">
 <p>Building a ‘hello world’ web app using Django and deploying it on Heroku.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/django-heroku/index.html">
+<a href="./posts/django-heroku/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 19, 2021
 </div>
@@ -899,38 +881,33 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="python,machine learning,pytorch" data-listing-date-sort="1609282800000" data-listing-file-modified-sort="1702221759933" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2">
-<div class="thumbnail">
-<p><a href="./posts/pytorch-getting-started/index.html"> <img src="./posts/pytorch-getting-started/images/pytorch.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="17" data-categories="cHl0aG9uJTJDbWFjaGluZSUyMGxlYXJuaW5nJTJDcHl0b3JjaA==" data-listing-date-sort="1609282800000" data-listing-file-modified-sort="1702221759933" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="208">
+<div class="thumbnail"><a href="./posts/pytorch-getting-started/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/pytorch-getting-started/images/pytorch.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/pytorch-getting-started/index.html">
 <h3 class="no-anchor listing-title">
-Getting Started with PyTorch
+<a href="./posts/pytorch-getting-started/index.html" class="no-external-icon">Getting Started with PyTorch</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZSUyMGxlYXJuaW5n'); return false;">machine learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0b3JjaA=='); return false;">pytorch</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('python'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('machine learning'); return false;">
-machine learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('pytorch'); return false;">
-pytorch
-</div>
-</div>
-<a href="./posts/pytorch-getting-started/index.html">
 <div class="listing-description">
+<a href="./posts/pytorch-getting-started/index.html" class="no-external-icon">
 <p>Simple vision and image classification (CIFAR10) with CNNs using PyTorch.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/pytorch-getting-started/index.html">
+<a href="./posts/pytorch-getting-started/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 30, 2020
 </div>
@@ -940,32 +917,29 @@ Stefan Schneider
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="blogging" data-listing-date-sort="1582153200000" data-listing-file-modified-sort="1702226191247" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4">
-<div class="thumbnail">
-<p><a href="./posts/test-notebook-post/index.html"> <img src="./posts/test-notebook-post/images/chart-preview.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="18" data-categories="YmxvZ2dpbmc=" data-listing-date-sort="1582153200000" data-listing-file-modified-sort="1702226191247" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="652">
+<div class="thumbnail"><a href="./posts/test-notebook-post/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/test-notebook-post/images/chart-preview.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/test-notebook-post/index.html">
 <h3 class="no-anchor listing-title">
-Fastpages Notebook Blog Post
+<a href="./posts/test-notebook-post/index.html" class="no-external-icon">Fastpages Notebook Blog Post</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YmxvZ2dpbmc='); return false;">blogging</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('blogging'); return false;">
-blogging
-</div>
-</div>
-<a href="./posts/test-notebook-post/index.html">
 <div class="listing-description">
+<a href="./posts/test-notebook-post/index.html" class="no-external-icon">
 <p>A tutorial of fastpages for Jupyter notebooks.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/test-notebook-post/index.html">
+<a href="./posts/test-notebook-post/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 20, 2020
 </div>
@@ -975,32 +949,29 @@ fastpages
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="blogging" data-listing-date-sort="1578956400000" data-listing-file-modified-sort="1702219811874" data-listing-date-modified-sort="1702162800000" data-listing-reading-time-sort="2">
-<div class="thumbnail">
-<p><a href="./posts/test-markdown-post/index.html"> <img src="./posts/test-markdown-post/images/markdown.png" class="thumbnail-image"> </a></p>
-</div>
+<div class="quarto-post image-right" data-index="19" data-categories="YmxvZ2dpbmc=" data-listing-date-sort="1578956400000" data-listing-file-modified-sort="1702219811874" data-listing-date-modified-sort="1702162800000" data-listing-reading-time-sort="2" data-listing-word-count-sort="328">
+<div class="thumbnail"><a href="./posts/test-markdown-post/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/test-markdown-post/images/markdown.png" class="thumbnail-image">
+
+</a></div>
 <div class="body">
-<a href="./posts/test-markdown-post/index.html">
 <h3 class="no-anchor listing-title">
-An Example Markdown Post
+<a href="./posts/test-markdown-post/index.html" class="no-external-icon">An Example Markdown Post</a>
 </h3>
-<div class="listing-subtitle">
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YmxvZ2dpbmc='); return false;">blogging</div>
 
 </div>
-</a>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('blogging'); return false;">
-blogging
-</div>
-</div>
-<a href="./posts/test-markdown-post/index.html">
 <div class="listing-description">
+<a href="./posts/test-markdown-post/index.html" class="no-external-icon">
 <p>A minimal example of using markdown with fastpages/Quarto.</p>
-</div>
 </a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/test-markdown-post/index.html">
+<a href="./posts/test-markdown-post/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 14, 2020
 </div>
@@ -1011,48 +982,61 @@ fastpages &amp; quarto
 </div>
 </div>
 </div>
-<div class="listing-no-matching d-none">
-No matching items
-</div>
+<div class="listing-no-matching d-none">No matching items</div>
 </div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
@@ -1060,101 +1044,303 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       }
       return codeEl.innerText;
     }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn) {
-    const config = {
-      allowHTML: true,
-      content: contentFn,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start'
-    };
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/stefanbschneider\.github\.io\/blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -1162,8 +1348,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               div.style.position = 'absolute';
               parent.appendChild(div);
             }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
             let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
             if (gutterDiv === null) {
               gutterDiv = window.document.createElement("div");
@@ -1173,93 +1358,123 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               const gutter = codeCell.querySelector('.code-annotation-gutter');
               gutter.appendChild(gutterDiv);
             }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
           }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
         };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
           }
-          popup.appendChild(citeDiv);
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
         });
-        return popup.innerHTML;
-      });
+      }
     }
-  }
-});
-</script>
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
-    <div class="nav-footer-center"><div class="toc-actions"><div><i class="bi bi-github"></i></div><div class="action-links"><p><a href="https://github.com/stefanbschneider/blog/issues/new" class="toc-action">Report an issue</a></p></div></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-center">
+
+<div class="toc-actions"><ul><li><a href="https://github.com/stefanbschneider/blog/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
   </div>
 </footer>
+
 
 
 
