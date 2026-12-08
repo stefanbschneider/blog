@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="360" fill="#fcfcfb"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- 1 datasets -->
+  <rect x="20" y="70" width="210" height="220" rx="12" fill="#ffffff" stroke="#e4e3df" stroke-width="2"/>
+  <text x="125" y="105" text-anchor="middle" font-size="19" font-weight="700" fill="#0b0b0b">Curated datasets</text>
+  <g fill="#2a78d6">
+    <rect x="50" y="125" width="44" height="30" rx="4"/><rect x="103" y="125" width="44" height="30" rx="4"/><rect x="156" y="125" width="44" height="30" rx="4"/>
+    <rect x="50" y="163" width="44" height="30" rx="4" opacity="0.75"/><rect x="103" y="163" width="44" height="30" rx="4" opacity="0.75"/><rect x="156" y="163" width="44" height="30" rx="4" opacity="0.75"/>
+  </g>
+  <text x="125" y="228" text-anchor="middle" font-size="15" fill="#52514e">many datasets,</text>
+  <text x="125" y="250" text-anchor="middle" font-size="15" fill="#52514e">repeated train/test splits</text>
+
+  <line x1="235" y1="180" x2="270" y2="180" stroke="#52514e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2 same protocol -->
+  <rect x="275" y="40" width="300" height="280" rx="12" fill="#ffffff" stroke="#e4e3df" stroke-width="2"/>
+  <text x="425" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#0b0b0b">Same protocol for every model</text>
+  <rect x="300" y="95" width="250" height="44" rx="8" fill="#e9f1fb"/>
+  <text x="425" y="123" text-anchor="middle" font-size="16" fill="#0b0b0b">default hyperparameters</text>
+  <rect x="300" y="149" width="250" height="44" rx="8" fill="#d3e4f7"/>
+  <text x="425" y="177" text-anchor="middle" font-size="16" fill="#0b0b0b">tuned</text>
+  <rect x="300" y="203" width="250" height="44" rx="8" fill="#b6d1f1"/>
+  <text x="425" y="231" text-anchor="middle" font-size="16" fill="#0b0b0b">tuned + ensembled</text>
+  <text x="425" y="280" text-anchor="middle" font-size="15" fill="#52514e">choices use validation data only,</text>
+  <text x="425" y="301" text-anchor="middle" font-size="15" fill="#52514e">the test data only scores</text>
+
+  <line x1="580" y1="180" x2="615" y2="180" stroke="#52514e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3 leaderboard -->
+  <rect x="620" y="70" width="360" height="220" rx="12" fill="#ffffff" stroke="#e4e3df" stroke-width="2"/>
+  <text x="800" y="105" text-anchor="middle" font-size="19" font-weight="700" fill="#0b0b0b">Leaderboard</text>
+  <g font-size="15" fill="#0b0b0b">
+    <text x="650" y="142">1</text><rect x="672" y="128" width="210" height="20" rx="4" fill="#2a78d6"/><text x="892" y="143" fill="#52514e">Elo</text>
+    <text x="650" y="176">2</text><rect x="672" y="162" width="175" height="20" rx="4" fill="#2a78d6" opacity="0.8"/>
+    <text x="650" y="210">3</text><rect x="672" y="196" width="140" height="20" rx="4" fill="#2a78d6" opacity="0.6"/>
+  </g>
+  <text x="800" y="250" text-anchor="middle" font-size="15" fill="#52514e">Elo, improvability, win rate,</text>
+  <text x="800" y="272" text-anchor="middle" font-size="15" fill="#52514e">train and predict time</text>
+</svg>
