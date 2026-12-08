@@ -1,18 +1,21 @@
 ---
 aliases:
-- /tabular-benchmarks-tfm-ensembles
+- /tfm-ensembles
 draft: true
-date: '2026-12-04'
-title: "Benchmarking Tabular Models and Ensembling Tabular Foundation Models"
-description: Why one-off comparisons of tabular models mislead, what TabArena and BeyondArena measure, and my results on ensembling multiple tabular foundation models.
-categories: [tabular data, foundation models, benchmarking, ensembling, tabarena, machine learning]
+date: '2026-12-08'
+title: "Ensembling Tabular Foundation Models"
+description: Does it help to ensemble multiple tabular foundation models? My results on the BeyondArena benchmark, at equal compute and across model families.
+categories: [tabular data, foundation models, ensembling, tabpfn, tabarena, machine learning]
 image: images/equal_budget_summary.png
 ---
 
-In my [previous post](../tabular-foundation-models/), I explained what tabular foundation models (TFMs) are and compared TabPFN against gradient boosting on a single dataset.
-One dataset is just an anecdote, though.
-In this post, I look at how the TabArena and BeyondArena benchmarks systematically compare tabular models.
-I then use the data from BeyondArena to answer a question I was curious about: Does it help to ensemble multiple different TFMs?
+Tabular foundation models (TFMs) like TabPFN already average several predictions internally.
+In this post, I study whether it pays off to ensemble several *different* TFMs on top of that.
+To answer this, I use the [BeyondArena](../tabular-benchmarks/#beyondarena-benchmarking-beyond-iid-data) benchmark, which stores the predictions of 26 tabular models, 18 of them TFMs, on 142 datasets with IID, temporal, and grouped splits.
+
+:::{.callout-note}
+This is the third of three posts. The [first post](../tabular-foundation-models/) introduces TFMs and the [second post](../tabular-benchmarks/) explains how TabArena and BeyondArena benchmark tabular models.
+:::
 
 :::{.callout-tip}
 ## Key result
@@ -23,59 +26,7 @@ All code and results are in my [beyondarena-ensemble repository](https://github.
 :::
 
 
-# Why One-Off Comparisons Mislead
-
-Blog posts, papers, and Kaggle notebooks (including [mine](../tabular-foundation-models/)) often compare a few models on one or a few datasets.
-Such comparisons are easy to get wrong:
-
-* **Unequal tuning budgets:** A new model with carefully chosen settings is compared against baselines with default hyperparameters. Gradient boosting with defaults is much weaker than gradient boosting tuned for a few hours.
-* **Dataset selection:** With a handful of datasets, it is easy to (unintentionally) pick the ones where the favorite model shines. Many popular benchmark datasets are also tiny, duplicated, or have problems like leaky features.
-* **Data leakage:** Tuning hyperparameters or selecting models on the test set leads to overly optimistic results. So does preprocessing that uses statistics of the test data.
-* **Too few splits:** A single train/test split is noisy. Differences of a few tenths of a percent can easily flip with another random seed.
-* **Non-IID data:** Most comparisons use a random split, which assumes independent and identically distributed (IID) samples. In practice, we often predict the future from the past or new customers from known ones. A random split then overestimates how well a model works in production.
-
-To compare models properly, we need many carefully selected datasets, a fixed protocol for tuning and evaluation that applies to all models, and repeated splits.
-That is what TabArena and BeyondArena provide.
-
-
-# TabArena: A Living Benchmark for Tabular Data
-
-[TabArena](https://tabarena.ai/) ([paper](https://arxiv.org/abs/2506.16791), NeurIPS 2025 Datasets and Benchmarks Track) is a benchmark for tabular machine learning.
-It is "living": the [leaderboard](https://tabarena.ai/) is updated as new models come out, and anyone can submit a model with the [open-source code](https://github.com/autogluon/tabarena).
-
-Its design addresses the pitfalls above:
-
-* **Curated datasets:** 51 datasets that were manually selected from a much larger pool of candidates, removing tiny, duplicated, or problematic datasets.
-* **Repeated splits:** Each dataset is evaluated on 9 to 30 train/test splits, so results are not driven by a single lucky split.
-* **Same protocol for all models:** Each model is evaluated with its default hyperparameters, after hyperparameter tuning, and after tuning plus ensembling its tuned configurations. Tuning and model selection only use validation data from cross-validation on the training data. The test data is only used for the final score.
-* **Leaderboard:** Models are ranked with an Elo score computed from pairwise comparisons across all datasets, similar to the LLM leaderboards on [LMArena](https://lmarena.ai/). It also reports other metrics like the improvability (how much worse a model is than the best one on each dataset) and the training and prediction time.
-
-Another nice property: TabArena stores the validation and test predictions of all models and configurations.
-This makes it possible to simulate new combinations of models (e.g., ensembles) afterwards, without training anything.
-I use this in my experiments below.
-
-The main findings of TabArena are, roughly:
-
-* Tuning and ensembling matter a lot, and the ranking of models changes with them. Deep learning models that are tuned and ensembled can match or beat gradient boosting.
-* TFMs are very strong on the small and medium-sized datasets they support, even without any tuning.
-* An ensemble across different types of models is better than any single model.
-
-
-# BeyondArena: Benchmarking Beyond IID Data
-
-TabArena, like most benchmarks, only contains IID datasets with random splits.
-[BeyondArena](https://arxiv.org/abs/2606.30410) builds on the same code and goes "beyond IID":
-
-* **142 datasets** ([on Hugging Face](https://huggingface.co/datasets/TabArena/BeyondArena)) from tiny to 1 million rows and from few to thousands of features.
-* **Three types of splits:** IID (random), temporal (train on the past, predict the future), and grouped (all samples of a group, e.g., a patient or a store, are either in the training or in the test data).
-* **Validation that matches the split:** For temporal and grouped tasks, the validation data used for tuning and ensembling is split the same way as the test data. Otherwise, models would be tuned for an easier problem than the one they are evaluated on.
-
-The main finding of the BeyondArena paper: TFMs excel on tiny to medium-sized IID data, while traditional tree-based and deep learning models still dominate on non-IID, large, and high-dimensional datasets.
-Since then, many new TFMs were added to the [leaderboard](https://tabarena.ai/), including TabPFN-3.5, NVIDIA's Kumo Tabular, Google's TabFM, and Seldon.
-At the time of writing, the BeyondArena roster contains 26 models, 18 of which are TFMs.
-
-
-# My Experiments: Ensembling Tabular Foundation Models (TFMs)
+# Why Ensemble TFMs?
 
 Ensembling is one of the most reliable tricks for tabular data:
 Averaging the predictions of multiple models usually beats each individual model.
@@ -88,7 +39,8 @@ This raised the following questions for me:
 1. Does it matter whether the combined TFMs come from the same "family" (e.g., TabPFN-3 and TabPFN-3.5) or from different ones (e.g., TabPFN-3.5 and Kumo Tabular)?
 1. With a fixed compute budget, is it better to use more internal ensemble members of one TFM or to add a second TFM?
 
-## Setup
+
+# Setup
 
 Most of my experiments did not train or predict anything.
 Instead, I reused the validation and test predictions that BeyondArena stores for all its models (71 GB in total).
@@ -102,6 +54,9 @@ For the third question, the stored predictions are not enough since they only co
 Here, I called the [TabPFN API](https://docs.priorlabs.ai/) (420 times) with different numbers of internal ensemble members on the 84 BeyondArena datasets with at most 10k training rows (split 0).
 
 The [repository's README](https://github.com/stefanbschneider/beyondarena-ensemble#readme) follows the same structure as this section, with the full tables, additional checks, and the commands to reproduce everything.
+
+
+# Results
 
 ## Result 1: Ensembling across TFMs helps, with fitted weights
 
@@ -133,7 +88,8 @@ All TFMs seem to make quite similar errors, presumably because they are all trai
 
 Details: [Step 3 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-3-more-members-of-one-tfm-or-a-second-tfm-at-equal-compute).
 
-## Bonus: A BeyondArena Ensemble
+
+# Bonus: A BeyondArena Ensemble
 
 TabArena has a "TabArena ensemble" across all its models that beats every single model.
 BeyondArena does not have one yet, so I built one as well.
@@ -147,7 +103,8 @@ BeyondArena does not have one yet, so I built one as well.
 
 Details, including the full leaderboard and the ensemble weights: [Step 4 in the repository](https://github.com/stefanbschneider/beyondarena-ensemble#step-4-a-cross-model-beyondarena-ensemble).
 
-## Limitations
+
+# Limitations
 
 These results come with some caveats:
 
@@ -160,7 +117,6 @@ These results come with some caveats:
 
 # Conclusion
 
-Systematic benchmarks like TabArena and BeyondArena are essential to tell which tabular models are really better, since one-off comparisons are easily misleading.
 Using the predictions stored by BeyondArena, I found that ensembling different TFMs with fitted weights gives a modest but consistent improvement over the best single TFM.
 Spending extra compute on a second strong TFM pays off much more than adding more internal ensemble members to one TFM.
 Whether the TFMs come from the same family matters much less than how strong they are.
@@ -170,7 +126,8 @@ All code, results, and further details are in my [beyondarena-ensemble repositor
 
 # What's Next?
 
-* [Previous post: Understanding tabular foundation models](../tabular-foundation-models/)
+* [First post: Understanding tabular foundation models](../tabular-foundation-models/)
+* [Second post: Benchmarking tabular models](../tabular-benchmarks/)
 * [My beyondarena-ensemble repository](https://github.com/stefanbschneider/beyondarena-ensemble) with code, results, and details
 * [TabArena leaderboard](https://tabarena.ai/) and [code](https://github.com/autogluon/tabarena)
 * [TabArena paper](https://arxiv.org/abs/2506.16791) by Erickson et al.
