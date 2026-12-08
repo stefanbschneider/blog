@@ -132,7 +132,7 @@ After the competition, the organizers published the unseen requests, so we could
 The requests used the same format as the practice requests we had optimized on, but they contained many kinds of wishes our practice requests never included: visiting attractions in a certain order, a separate budget per day, a given number of attractions on a given day, "either A or B" choices, and so on.
 Our parser could not represent most of these, so the solver never even tried to fulfill them.
 
-Worse, our agent was blind to it. It believed that 70 of its 100 final plans fulfilled every wish, when in reality only one did.
+Worse, our agent was blind to it. When we replayed our final version on the published requests after the competition, it believed that 70 of its 100 plans fulfilled every wish, when in reality only one did.
 The agents had done exactly what we asked: They improved the score on the data we gave them.
 The improvements were real, but they were aimed at the wrong target.
 
