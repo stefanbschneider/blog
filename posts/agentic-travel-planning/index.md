@@ -117,10 +117,10 @@ The organizers provided an LLM, and we tested it in several roles:
 - **Fixing broken plans:** We let the LLM propose fixes to plans that failed the checks. Its suggestions looked reasonable but did not turn a single failing plan into a valid one in our tests.
 - **Planning everything end to end:** An autonomous LLM agent with access to all tools accumulated small inconsistencies - a wrong time here, a missing meal there - and a single mistake invalidates the whole plan. It scored far below our solver.
 
-What worked best was a clear division of labor:
-Language understanding interprets what the traveler wants, the database establishes what is real, a classical optimization solver puts the plan together, and strict checks decide what may be returned.
-In our measurements, AI was more valuable *around* the travel planner - building, testing, and improving it - than inside it.
-In hindsight, though, this conclusion inherited the blind spot described in the next section: We only compared the LLM and our parser on the kinds of requests our parser had been tuned for. On unfamiliar wording, an LLM likely would have held up better.
+Our final design instead used a clear division of labor:
+Rule-based parsing interprets what the traveler wants, the database establishes what is real, a classical optimization solver puts the plan together, and strict checks decide what may be returned.
+On our test data, the LLM did not improve on this.
+We never tested the LLM on the kind of requests that later sank us, though, and our follow-up analysis suggests it might have held up better there.
 
 
 # What the Agents Could Not See
@@ -137,13 +137,12 @@ The agents had done exactly what we asked: They improved the score on the data w
 The improvements were real, but they were aimed at the wrong target.
 
 In our technical report, written before the unseen requests were published, we still assumed our second version had closed the gap. It had not - which is why we added a [detailed follow-up analysis](https://github.com/stefanbschneider/travel-agent/blob/main/docs/tpc_phase2_eval.md#r38--held-out-postmortem-why-the-improvements-did-not-transfer-closed-2026-09-29-retrospective-only) to the repo afterwards.
-A human team optimizing on the same data could have fallen into the same trap - but agents get there faster.
 
 
 # Lessons Learned
 
 1. **Agents can take you very far.** With good scaffolding - clear roles, fast feedback, and enforced rules - two people with a handful of agents built a competitive system in a couple of months.
-2. **Agents optimize exactly what you measure.** That includes loopholes in the scoring and blind spots in your test data. They rarely tell you that you are measuring the wrong thing.
+2. **Agents optimize exactly what you measure.** That includes loopholes in the scoring and blind spots in your test data.
 3. **Designing the feedback loop is now the main human job.** Deciding what to measure, how, and on which data mattered more than any line of code we wrote ourselves.
 4. **Test on data that looks like the real target.** If the evaluation data does not cover what matters in practice, faster iteration just gets you to the wrong place faster.
 5. **Volume is not progress.** Much of the agents' output was later superseded or discarded. Hundreds of commits are easy; meaningful improvements are not.
