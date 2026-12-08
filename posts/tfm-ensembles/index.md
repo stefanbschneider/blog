@@ -11,7 +11,8 @@ image: images/equal_budget_summary.png
 
 Tabular foundation models (TFMs) like TabPFN already average several predictions internally.
 In this post, I study whether it pays off to ensemble several *different* TFMs on top of that.
-To answer this, I use the [BeyondArena](../tabular-benchmarks/#beyondarena-benchmarking-beyond-iid-data) benchmark, which stores the predictions of 26 tabular models, 18 of them TFMs, on 142 datasets with IID, temporal, and grouped splits.
+To answer this, I use the [BeyondArena](../tabular-benchmarks/#beyondarena-benchmarking-beyond-iid-data) benchmark, which stores the predictions of all its models on 142 datasets with IID, temporal, and grouped splits.
+My experiments use the 26 models, 18 of them TFMs, that were on the leaderboard in mid-November 2026.
 
 :::{.callout-note}
 This is the third of three posts. The [first post](../tabular-foundation-models/) introduces TFMs and the [second post](../tabular-benchmarks/) explains how TabArena and BeyondArena benchmark tabular models.
@@ -112,6 +113,7 @@ These results come with some caveats:
 * **Small datasets only for result 3:** The equal-budget comparison only covers TabPFN-3.5 on 84 small datasets, split 0, without text columns. These are exactly the datasets where TFMs are strongest. Other TFMs' internal ensembles may saturate later.
 * **Selection on test results:** I compared several ensembles and partners on the test results. The best ones look somewhat better than they would on fresh data.
 * **Compute:** An ensemble of several TFMs needs to run all of them at prediction time. In practice, this is a trade-off against latency and cost.
+* **Snapshot of the leaderboard:** The leaderboard has grown since my experiments, to 32 models (23 of them TFMs) and 4 systems, e.g., LightPFN-2, FirePFN, Causilo-1.5, and TabPFN-4. These newer models are not part of my experiments, so the best single model and the best partners may be different today.
 * **Simulation:** Except for the TabPFN API calls, everything is simulated from stored predictions. Some of these stored predictions do not exactly reproduce the hosted scores (details in the repository).
 
 

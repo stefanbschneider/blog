@@ -70,7 +70,7 @@ TabArena, like most benchmarks, only contains IID datasets with random splits.
 
 The main finding of the BeyondArena paper: TFMs excel on tiny to medium-sized IID data, while traditional tree-based and deep learning models still dominate on non-IID, large, and high-dimensional datasets.
 Since then, many new TFMs were added to the [leaderboard](https://tabarena.ai/), including TabPFN-3.5, NVIDIA's Kumo Tabular, Google's TabFM, and Seldon.
-At the time of writing, the BeyondArena roster contains 26 models, 18 of which are TFMs.
+At the time of writing (December 2026), the BeyondArena leaderboard lists 36 entries: 32 models, 23 of them TFMs, and 4 systems. Systems are complete pipelines that do their own tuning and ensembling, such as the TabPFN-4-Plus API.
 
 
 # How to Read the Leaderboard
