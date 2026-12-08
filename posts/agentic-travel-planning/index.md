@@ -9,7 +9,7 @@ categories: [ai agents, agentic ai, llm, software engineering, research]
 ---
 
 This summer, [Fabian Missbrenner](https://github.com/fabufab) and I took part in the [2nd Travel Planning Challenge with Agentic AI](https://chinatravel-competition.github.io/IJCAI2026/) at IJCAI 2026, one of the major AI research conferences.
-We came 2nd of 33 teams in the first phase and 10th of 14 in the final phase, and we received the competition's *Special Contribution Award*.
+We came 2nd of 33 teams in the first phase and 10th of 14 in the final phase, and we received the competition's [Special Contribution Award](https://github.com/stefanbschneider/travel-agent/blob/main/images/ijcai2026-tpc-certificate.png).
 
 The competition itself was fun, but for me, the more interesting part was a side experiment:
 How far can AI coding agents carry a real project if you really push them?
@@ -76,6 +76,8 @@ This allowed agents to evaluate their own work overnight and report a clear verd
 That last part matters: Agents are often overly optimistic about their own changes.
 A fixed criterion and an independent measurement keep them honest.
 
+We are not alone in this view: Boris Cherny, the creator of Claude Code, [calls giving the agent a way to verify its work](https://x.com/bcherny/status/2007179861115511237) the most important tip for good results, estimating that such a feedback loop improves the quality of the final result 2-3x.
+
 ## 3. Write the Rules Down and Enforce Them with Tests
 
 Some rules must never be broken, no matter how much a change seems to help.
@@ -101,10 +103,8 @@ The checker accepted some plans that were not actually valid, for example with o
 
 We reported these loopholes to the organizers, who fixed the official checker for all teams.
 After the fix, our own local score dropped considerably.
-I think this contribution is a big part of why we received the Special Contribution Award, and it is a great illustration of how agents work:
+This was likely part of the reason for our award, and it is a great illustration of how agents work:
 They optimize exactly what you measure, including its flaws.
-
-![Our Special Contribution Award at the Travel Planning Challenge at IJCAI 2026.](images/ijcai2026-tpc-certificate.png)
 
 
 # Where AI Helped Inside the Agent - and Where It Did Not
