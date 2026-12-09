@@ -463,6 +463,7 @@ Note
 </figure>
 </div>
 <p>Here, TabPFN stands out more clearly. It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets. With just 500 training samples, TabPFN reaches a ROC AUC of 0.95. CatBoost needs around 2,500 samples to get there and LightGBM around 5,000. XGBoost stays just below 0.95 even with 8,000 samples. With more training data, the other models catch up and the gap becomes smaller.</p>
+<p>To check whether TabPFN’s advantage holds for larger data, I also ran the notebook with 125,000 rows (<a href="https://www.kaggle.com/code/stefanbschneider/airline-satisfaction-tabpfn-vs-gradient-boosting?scriptVersionId=379991588">notebook version</a>). With 100,000 training samples per fold, TabPFN still had the highest ROC AUC in all five folds (0.959 vs.&nbsp;0.956 for CatBoost and LightGBM). However, predicting the 25,000 test samples per fold took around 9 minutes on the T4 GPU, compared to less than a second for the gradient boosting models.</p>
 <p>Of course, this is just a single dataset. The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at. To compare different approaches properly, we need a systematic benchmark across many datasets. This is the topic of my <a href="../tabular-benchmarks/">next blog post</a>.</p>
 </section>
 </section>
