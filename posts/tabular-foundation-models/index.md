@@ -4,7 +4,7 @@ aliases:
 draft: false
 date: '2026-12-04'
 title: "Understanding Tabular Foundation Models"
-description: What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost without any training.
+description: What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost on an example dataset without any training.
 categories: [tabpfn, python, tabular data, foundation models, machine learning, xgboost]
 image: images/tabpfn-training.png
 ---
@@ -17,7 +17,7 @@ Tabular foundation models (TFMs) like [TabPFN](https://github.com/PriorLabs/TabP
 Over the last months, I looked into TFMs in more detail and found them quite impressive.
 In this blog post, I explain what TFMs are and how they differ from the usual data science workflow.
 I then show how to use TabPFN in just a few lines of Python and compare it against gradient boosting on a simple example.
-In this example, TabPFN reaches the same ROC AUC with 500 training samples that CatBoost only reaches with around 2,500.
+In this example, TabPFN reaches on average about the same ROC AUC with 500 training samples that CatBoost only reaches with around 2,500.
 
 :::{.callout-note}
 This is the first of three posts. The [second post](../tabular-benchmarks/) looks at how to benchmark tabular models systematically. The [third post](../tfm-ensembles/) studies whether ensembling multiple TFMs can improve predictions further.
@@ -189,7 +189,8 @@ All models reach quite similar prediction quality.
 TabPFN has the highest ROC AUC, followed by CatBoost.
 The differences are small and within the standard deviation across folds.
 This standard deviation mostly reflects that some folds are easier than others for all models, though.
-Comparing the models fold by fold, TabPFN was better than all other models in each of the five folds, but often only by a small margin.
+Comparing the models fold by fold, TabPFN was better than all other models in each of the five folds.
+The margin is small: on average 0.003 over CatBoost (0.001 to 0.004 across folds) and 0.009 over XGBoost (0.007 to 0.010).
 
 The timings show the trade-off of TFMs nicely:
 Fitting TabPFN is fast because `fit()` only stores and preprocesses the data.
@@ -205,7 +206,7 @@ To see how the models compare with less data, I repeated the comparison with inc
 
 Here, TabPFN stands out more clearly.
 It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets.
-With just 500 training samples, TabPFN reaches a ROC AUC of 0.95.
+With just 500 training samples, TabPFN reaches an average ROC AUC of 0.95.
 CatBoost needs around 2,500 samples to get there and LightGBM around 5,000. XGBoost stays just below 0.95 even with 8,000 samples.
 With more training data, the other models catch up and the gap becomes smaller.
 
