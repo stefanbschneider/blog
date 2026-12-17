@@ -21,7 +21,7 @@ This is the third of three posts. The [first post](../tabular-foundation-models/
 :::{.callout-tip}
 ## Key result
 On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average.
-At equal or lower compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5's own internal ensemble (about 4% vs. 0.4% lower error on average on small datasets).
+At equal or lower compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5's own internal ensemble (about 4% vs. 0.4% lower error on average on small datasets; median: 0.5% to 1% vs. 0.2%).
 The gains are modest, vary across datasets, and depend on the second model being strong.
 All code and results are in my [tfm-ensemble repository](https://github.com/stefanbschneider/tfm-ensemble).
 :::
@@ -82,8 +82,8 @@ All TFMs make quite similar errors (their residuals correlate at about 0.95, onl
 
 ![Comparison on the 84 small BeyondArena datasets. Each bar compares averaging TabPFN-3.5 (8 members) with another TFM against TabPFN-3.5 with 16 members. The grey bar shows the gain of going from 8 to 16 members.](images/equal_budget.png)
 
-* TabPFN-3.5's internal ensemble is already saturated: going from 8 to 16 members lowers the error by only **0.4%** on average.
-* Averaging 8 TabPFN-3.5 members with **Kumo Tabular, LimiX-2, Seldon, or TabFM** instead lowers the error by **4.0% to 4.5%** on average compared to 16 TabPFN-3.5 members (median: 0.5% to 1%).
+* TabPFN-3.5's internal ensemble is already saturated: going from 8 to 16 members lowers the error by only **0.4%** on average (95% interval: 0.0% to 0.9%).
+* Averaging 8 TabPFN-3.5 members with **Kumo Tabular, LimiX-2, Seldon, or TabFM** instead lowers the error by **4.0% to 4.5%** on average compared to 16 TabPFN-3.5 members (95% interval for Kumo Tabular: 2.0% to 7.7%, similar for the others; median: 0.5% to 1%).
 * Kumo Tabular and Seldon predict faster than 8 TabPFN-3.5 members, so these pairs cost no more than 16 TabPFN-3.5 members. LimiX-2 and TabFM are 9 to 17 times slower, so they only win at a much higher compute budget.
 * Weak partners (TabSwift, TabDPT) make the average **worse** than TabPFN-3.5 alone.
 
@@ -119,7 +119,7 @@ These results come with some caveats:
 
 # Conclusion
 
-Using the predictions stored by BeyondArena, I found that ensembling different TFMs with fitted weights gives a modest but consistent improvement over the best single TFM.
+Using the predictions stored by BeyondArena, I found that ensembling different TFMs with fitted weights gives a modest but statistically significant improvement over the best single TFM on average.
 Spending extra compute on a second strong TFM pays off much more than adding more internal ensemble members to one TFM.
 Whether the TFMs come from the same family matters much less than how strong they are.
 
