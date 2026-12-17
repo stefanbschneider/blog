@@ -240,7 +240,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average. At equal or lower compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5’s own internal ensemble (about 4% vs.&nbsp;0.4% lower error on average on small datasets). The gains are modest, vary across datasets, and depend on the second model being strong. All code and results are in my <a href="https://github.com/stefanbschneider/tfm-ensemble">tfm-ensemble repository</a>.</p>
+<p>On the BeyondArena benchmark, combining different TFMs with weights fitted on validation data reduces the error of the best single TFM by about 2% on average. At equal or lower compute, adding a second strong TFM to TabPFN-3.5 helps much more than doubling TabPFN-3.5’s own internal ensemble (about 4% vs.&nbsp;0.4% lower error on average on small datasets; median: 0.5% to 1% vs.&nbsp;0.2%). The gains are modest, vary across datasets, and depend on the second model being strong. All code and results are in my <a href="https://github.com/stefanbschneider/tfm-ensemble">tfm-ensemble repository</a>.</p>
 </div>
 </div>
 <section id="why-ensemble-tfms" class="level1">
@@ -295,8 +295,8 @@ Note
 </figure>
 </div>
 <ul>
-<li>TabPFN-3.5’s internal ensemble is already saturated: going from 8 to 16 members lowers the error by only <strong>0.4%</strong> on average.</li>
-<li>Averaging 8 TabPFN-3.5 members with <strong>Kumo Tabular, LimiX-2, Seldon, or TabFM</strong> instead lowers the error by <strong>4.0% to 4.5%</strong> on average compared to 16 TabPFN-3.5 members (median: 0.5% to 1%).</li>
+<li>TabPFN-3.5’s internal ensemble is already saturated: going from 8 to 16 members lowers the error by only <strong>0.4%</strong> on average (95% interval: 0.0% to 0.9%).</li>
+<li>Averaging 8 TabPFN-3.5 members with <strong>Kumo Tabular, LimiX-2, Seldon, or TabFM</strong> instead lowers the error by <strong>4.0% to 4.5%</strong> on average compared to 16 TabPFN-3.5 members (95% interval for Kumo Tabular: 2.0% to 7.7%, similar for the others; median: 0.5% to 1%).</li>
 <li>Kumo Tabular and Seldon predict faster than 8 TabPFN-3.5 members, so these pairs cost no more than 16 TabPFN-3.5 members. LimiX-2 and TabFM are 9 to 17 times slower, so they only win at a much higher compute budget.</li>
 <li>Weak partners (TabSwift, TabDPT) make the average <strong>worse</strong> than TabPFN-3.5 alone.</li>
 </ul>
@@ -334,7 +334,7 @@ Note
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>Using the predictions stored by BeyondArena, I found that ensembling different TFMs with fitted weights gives a modest but consistent improvement over the best single TFM. Spending extra compute on a second strong TFM pays off much more than adding more internal ensemble members to one TFM. Whether the TFMs come from the same family matters much less than how strong they are.</p>
+<p>Using the predictions stored by BeyondArena, I found that ensembling different TFMs with fitted weights gives a modest but statistically significant improvement over the best single TFM on average. Spending extra compute on a second strong TFM pays off much more than adding more internal ensemble members to one TFM. Whether the TFMs come from the same family matters much less than how strong they are.</p>
 <p>All code, results, and further details are in my <a href="https://github.com/stefanbschneider/tfm-ensemble">tfm-ensemble repository</a>.</p>
 </section>
 <section id="whats-next" class="level1">

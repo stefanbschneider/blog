@@ -8,7 +8,7 @@
 
 <meta name="author" content="Stefan Schneider">
 <meta name="dcterms.date" content="2026-12-04">
-<meta name="description" content="What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost without any training.">
+<meta name="description" content="What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost on an example dataset without any training.">
 
 <title>Understanding Tabular Foundation Models – Stefan’s Blog</title>
 <style>
@@ -186,7 +186,7 @@ cookieconsent.run({
       <h1 class="title">Understanding Tabular Foundation Models</h1>
                   <div>
         <div class="description">
-          What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost without any training.
+          What tabular foundation models are, and how TabPFN beats XGBoost and CatBoost on an example dataset without any training.
         </div>
       </div>
                           <div class="quarto-categories">
@@ -260,7 +260,7 @@ cookieconsent.run({
 
 
 <p>In enterprise, research, health care, finance, etc., most machine learning happens on tabular data, i.e., tables with rows (samples) and columns (features). For years, gradient-boosted decision trees like <a href="https://xgboost.readthedocs.io/">XGBoost</a>, <a href="https://lightgbm.readthedocs.io/">LightGBM</a>, and <a href="https://catboost.ai/">CatBoost</a> have been the default choice for such data. Deep learning has been very successful for text and images, but on tables it usually could not beat a well-tuned gradient boosting model.</p>
-<p>Tabular foundation models (TFMs) like <a href="https://github.com/PriorLabs/TabPFN">TabPFN</a> take a different approach. Over the last months, I looked into TFMs in more detail and found them quite impressive. In this blog post, I explain what TFMs are and how they differ from the usual data science workflow. I then show how to use TabPFN in just a few lines of Python and compare it against gradient boosting on a simple example. In this example, TabPFN reaches the same ROC AUC with 500 training samples that CatBoost only reaches with around 2,500.</p>
+<p>Tabular foundation models (TFMs) like <a href="https://github.com/PriorLabs/TabPFN">TabPFN</a> take a different approach. Over the last months, I looked into TFMs in more detail and found them quite impressive. In this blog post, I explain what TFMs are and how they differ from the usual data science workflow. I then show how to use TabPFN in just a few lines of Python and compare it against gradient boosting on a simple example. In this example, TabPFN reaches on average about the same ROC AUC with 500 training samples that CatBoost only reaches with around 2,500.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -450,7 +450,7 @@ Note
 </tr>
 </tbody>
 </table>
-<p>All models reach quite similar prediction quality. TabPFN has the highest ROC AUC, followed by CatBoost. The differences are small and within the standard deviation across folds. This standard deviation mostly reflects that some folds are easier than others for all models, though. Comparing the models fold by fold, TabPFN was better than all other models in each of the five folds, but often only by a small margin.</p>
+<p>All models reach quite similar prediction quality. TabPFN has the highest ROC AUC, followed by CatBoost. The differences are small and within the standard deviation across folds. This standard deviation mostly reflects that some folds are easier than others for all models, though. Comparing the models fold by fold, TabPFN was better than all other models in each of the five folds. The margin is small: on average 0.003 over CatBoost (0.001 to 0.004 across folds) and 0.009 over XGBoost (0.007 to 0.010).</p>
 <p>The timings show the trade-off of TFMs nicely: Fitting TabPFN is fast because <code>fit()</code> only stores and preprocesses the data. The actual work happens in <code>predict()</code>, where TabPFN processes the training data together with the test samples. Predicting 2,000 test samples took around 7 seconds, which is several hundred to a thousand times slower than for the gradient boosting models. CatBoost takes the longest to fit, mainly because it trains 1,000 trees by default, compared to 100 trees for XGBoost and LightGBM.</p>
 </section>
 <section id="how-much-training-data-is-needed" class="level2">
@@ -462,7 +462,7 @@ Note
 <figcaption>ROC AUC vs.&nbsp;number of training samples. Mean and standard error over the 5 CV folds.</figcaption>
 </figure>
 </div>
-<p>Here, TabPFN stands out more clearly. It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets. With just 500 training samples, TabPFN reaches a ROC AUC of 0.95. CatBoost needs around 2,500 samples to get there and LightGBM around 5,000. XGBoost stays just below 0.95 even with 8,000 samples. With more training data, the other models catch up and the gap becomes smaller.</p>
+<p>Here, TabPFN stands out more clearly. It has the highest ROC AUC for all training set sizes, and the gap is largest for small to medium datasets. With just 500 training samples, TabPFN reaches an average ROC AUC of 0.95. CatBoost needs around 2,500 samples to get there and LightGBM around 5,000. XGBoost stays just below 0.95 even with 8,000 samples. With more training data, the other models catch up and the gap becomes smaller.</p>
 <p>To check whether TabPFN’s advantage holds for larger data, I also ran the notebook with 125,000 rows (<a href="https://www.kaggle.com/code/stefanbschneider/airline-satisfaction-tabpfn-vs-gradient-boosting?scriptVersionId=379991588">notebook version</a>). With 100,000 training samples per fold, TabPFN still had the highest ROC AUC in all five folds (0.959 vs.&nbsp;0.956 for CatBoost and LightGBM). However, predicting the 25,000 test samples per fold took around 9 minutes on the T4 GPU, compared to less than a second for the gradient boosting models.</p>
 <p>Of course, this is just a single dataset. The results depend on the dataset, the train/test split, how much effort went into tuning each model, and the metric we look at. To compare different approaches properly, we need a systematic benchmark across many datasets. This is the topic of my <a href="../tabular-benchmarks/">next blog post</a>.</p>
 </section>
